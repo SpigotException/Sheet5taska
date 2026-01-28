@@ -60,8 +60,6 @@ public class ConsoleTaskFormatter implements TaskFormatter {
 
         List<Task> sortedSubtasks = new ArrayList<>(task.getSubTasks());
 
-        // FIX: Nur nach Priorität sortieren. Danach gilt die Einfügereihenfolge (Listen-Order).
-        // Sortierung nach ID entfernt, da wiederhergestellte Aufgaben ans Ende sollen.
         sortedSubtasks.sort(Comparator.comparing(Task::getPriority));
 
         for (Task child : sortedSubtasks) {
@@ -69,9 +67,12 @@ public class ConsoleTaskFormatter implements TaskFormatter {
                 continue;
             }
 
-            if (hideCompleted && child.isDone()) {
-                continue;
+            if (hideCompleted) {
+                if (child.isDone() && !hasOpenDescendant(child)) {
+                    continue;
+                }
             }
+
             sb.append(System.lineSeparator());
             sb.append(this.format(child, depth + 1, hideCompleted));
         }
@@ -92,5 +93,27 @@ public class ConsoleTaskFormatter implements TaskFormatter {
             first = false;
         }
         return result.toString();
+    }
+
+    /**
+     * Prüft rekursiv, ob eine Aufgabe noch offene Unteraufgaben (oder Enkel) hat.
+     */
+    private boolean hasOpenDescendant(Task task) {
+        if (taskManager != null && taskManager.getTask(task.getId()) == null) {
+            return false;
+        }
+        for (Task child : task.getSubTasks()) {
+            if (taskManager != null && taskManager.getTask(child.getId()) == null) {
+                continue;
+            }
+
+            if (!child.isDone()) {
+                return true;
+            }
+            if (hasOpenDescendant(child)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

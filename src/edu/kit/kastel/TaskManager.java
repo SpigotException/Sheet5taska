@@ -55,7 +55,6 @@ public class TaskManager {
         Task parent = task.getParent();
         if (parent != null) {
             if (allTasks.containsKey(parent.getId())) {
-                // FIX: Aufgabe explizit wieder hinzufügen, damit sie ans Ende der Liste rutscht
                 parent.addSubtask(task);
             } else {
                 task.setParent(null);
@@ -74,8 +73,6 @@ public class TaskManager {
     public void deleteTask(int id, Task task) {
         Task parent = task.getParent();
         if (parent != null) {
-            // FIX: Nur entfernen, wenn der Elternteil noch aktiv ist.
-            // Verhindert Zerstörung der Struktur im Papierkorb bei rekursivem Löschen.
             if (allTasks.containsKey(parent.getId())) {
                 parent.removeSubtask(task);
             }
