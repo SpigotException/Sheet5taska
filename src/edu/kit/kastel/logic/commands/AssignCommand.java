@@ -1,3 +1,4 @@
+
 package edu.kit.kastel.logic.commands;
 
 import edu.kit.kastel.TaskManager;
@@ -32,7 +33,6 @@ public class AssignCommand extends Command {
     public AssignCommand(CommandHandler commandHandler, TaskManager taskManager) {
         super(commandHandler, taskManager, COMMAND_NAME);
     }
-
 
 
     @Override
@@ -71,6 +71,10 @@ public class AssignCommand extends Command {
             throw new CommandException("Task not found");
         }
 
+        if (taskList.getTasks().contains(childTask)) {
+            throw new CommandException("Task already in list");
+        }
+
         taskList.addTask(childTask);
     }
 
@@ -87,6 +91,10 @@ public class AssignCommand extends Command {
 
         if (childId == parentId) {
             throw new CommandException("Cannot assign task to itself");
+        }
+
+        if (childTask.getParent() == targetTask) {
+            throw new CommandException("Task is already a subtask of the parent");
         }
 
         targetTask.addSubtask(childTask);

@@ -1,3 +1,4 @@
+
 package edu.kit.kastel.logic.commands;
 
 import edu.kit.kastel.TaskManager;
@@ -29,6 +30,11 @@ public class AddListCommand extends Command {
             throw new CommandException("Invalid argument length");
         }
         String name = getArgument(args, 1);
+
+        if (taskManager.getList(name) != null) {
+            throw new CommandException("List already exists");
+        }
+
         TaskList taskList = new TaskList(name);
         taskManager.addList(taskList, name);
 
