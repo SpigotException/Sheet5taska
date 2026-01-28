@@ -4,6 +4,7 @@ import edu.kit.kastel.TaskManager;
 import edu.kit.kastel.io.CommandHandler;
 import edu.kit.kastel.logic.tasks.Task;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -15,12 +16,6 @@ public class DeleteCommand extends Command {
     private static final String COMMAND_NAME = "delete";
     private static final String SUCCESS_MESSAGE = "deleted %s and %d subtasks";
 
-    /**
-     * Instantiates a new Delete command.
-     *
-     * @param commandHandler the command handler
-     * @param taskManager    the task manager
-     */
     public DeleteCommand(CommandHandler commandHandler, TaskManager taskManager) {
         super(commandHandler, taskManager, COMMAND_NAME);
     }
@@ -39,9 +34,15 @@ public class DeleteCommand extends Command {
         String name = task.getName();
         int count = task.getSubtaskCount();
 
-        List<Task> allSubTasks = task.returnAllSubTasks();
-        for (Task currentTask : allSubTasks) {
-            taskManager.deleteTask(currentTask.getId(), currentTask);
+        List<Task> tasksToDelete = new ArrayList<>(task.returnAllSubTasks());
+        if (!tasksToDelete.contains(task)) {
+            tasksToDelete.add(task);
+        }
+
+        for (Task currentTask : tasksToDelete) {
+            if (taskManager.getTask(currentTask.getId()) != null) {
+                taskManager.deleteTask(currentTask.getId(), currentTask);
+            }
         }
 
         return String.format(SUCCESS_MESSAGE, name, count);
