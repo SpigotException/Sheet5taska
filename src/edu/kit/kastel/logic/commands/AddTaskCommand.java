@@ -5,10 +5,11 @@ import edu.kit.kastel.io.CommandHandler;
 import edu.kit.kastel.logic.tasks.Priority;
 import edu.kit.kastel.logic.tasks.Task;
 
-import java.time.LocalDate; // NEU
+import java.time.LocalDate;
 
 /**
  * The type Add task command.
+ *
  * @author urqwq
  */
 public class AddTaskCommand extends Command {
@@ -31,18 +32,25 @@ public class AddTaskCommand extends Command {
             throw new CommandException("Invalid argument length");
         }
 
-        Task task = new Task(taskManager.getMaxIdOfTasks() + 1, args[1]);
+        String name = getArgument(args, 1);
+        Task task = new Task(taskManager.getMaxIdOfTasks() + 1, name);
 
         for (int i = 2; i < args.length; i++) {
             String currentArg = getArgument(args, i);
 
             Priority prio = Priority.getPriorityFromString(currentArg);
-            if (prio != Priority.NO && task.getPriority() == Priority.NO) {
+            if (prio != Priority.NO) {
+                if (task.getPriority() != Priority.NO) {
+                    throw new CommandException("Priority specified twice");
+                }
                 task.setPriority(prio);
                 continue;
             }
 
-            if (taskManager.isValidDateFormat(currentArg) && task.getDate() == null) {
+            if (taskManager.isValidDateFormat(currentArg)) {
+                if (task.getDate() != null) {
+                    throw new CommandException("Date specified twice");
+                }
                 task.setDate(LocalDate.parse(currentArg));
                 continue;
             }

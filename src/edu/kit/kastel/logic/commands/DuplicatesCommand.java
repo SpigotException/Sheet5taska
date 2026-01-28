@@ -10,24 +10,17 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * The type Duplicates command.
- *
  * @author urqwq
- *
  */
 public class DuplicatesCommand extends Command {
 
     private static final String COMMAND_NAME = "duplicates";
     private static final String SUCCESS_MESSAGE = "Found %d duplicates: %s";
 
-    /**
-     * Instantiates a new Duplicates command.
-     *
-     * @param commandHandler the command handler
-     * @param taskManager    the task manager
-     */
     public DuplicatesCommand(CommandHandler commandHandler, TaskManager taskManager) {
         super(commandHandler, taskManager, COMMAND_NAME);
     }
@@ -43,7 +36,6 @@ public class DuplicatesCommand extends Command {
 
         for (int i = 0; i < allTasks.size(); i++) {
             Task task1 = allTasks.get(i);
-
             for (int j = i + 1; j < allTasks.size(); j++) {
                 Task task2 = allTasks.get(j);
 
@@ -57,29 +49,23 @@ public class DuplicatesCommand extends Command {
         List<Integer> sortedIds = new ArrayList<>(tasksWithDuplicates);
         Collections.sort(sortedIds);
 
-        String idString = "";
-        for (int k = 0; k < sortedIds.size(); k++) {
-            idString += sortedIds.get(k);
-            if (k < sortedIds.size() - 1) {
-                idString += ", ";
-            }
-        }
+        String idString = sortedIds.stream()
+                .map(String::valueOf)
+                .collect(Collectors.joining(", "));
 
         return String.format(SUCCESS_MESSAGE, sortedIds.size(), idString);
     }
 
-    private boolean isDuplicate(Task firstTask, Task comparatorTask) {
-        if (!firstTask.getName().equals(comparatorTask.getName())) {
+    private boolean isDuplicate(Task t1, Task t2) {
+        if (!t1.getName().equals(t2.getName())) {
             return false;
         }
+        LocalDate d1 = t1.getDate();
+        LocalDate d2 = t2.getDate();
 
-        LocalDate firstTaskDate = firstTask.getDate();
-        LocalDate comparatorTaskDate = comparatorTask.getDate();
-
-        if (firstTaskDate != null && comparatorTaskDate != null) {
-            return firstTaskDate.equals(comparatorTaskDate);
+        if (d1 != null && d2 != null) {
+            return d1.equals(d2);
         }
-
         return true;
     }
 }
