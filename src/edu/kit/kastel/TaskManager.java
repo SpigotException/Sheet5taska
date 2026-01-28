@@ -138,11 +138,9 @@ public class TaskManager {
      * @return the boolean
      */
     public boolean isValidDateFormat(String dateStr) {
-        if (dateStr == null) {
-            return false;
-        }
+        if (dateStr == null) return false;
         try {
-            LocalDate.parse(dateStr);
+            LocalDate.parse(dateStr); 
             return true;
         } catch (DateTimeParseException e) {
             return false;

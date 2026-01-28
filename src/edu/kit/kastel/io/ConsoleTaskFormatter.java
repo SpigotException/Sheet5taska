@@ -9,7 +9,6 @@ import java.util.List;
 
 /**
  * The type Console task formatter.
- *
  * @author urqwq
  */
 public class ConsoleTaskFormatter implements TaskFormatter {
@@ -24,6 +23,10 @@ public class ConsoleTaskFormatter implements TaskFormatter {
         StringBuilder sb = new StringBuilder();
 
         sb.append("  ".repeat(depth));
+
+        if (!task.isDone()) {
+            sb.append("- ");
+        }
 
         sb.append(task.isDone() ? "[x] " : "[ ] ");
 
