@@ -28,7 +28,14 @@ public class AddListCommand extends Command {
         if (!hasValidArgumentLength(args, 2)) {
             throw new CommandException("Invalid argument length");
         }
+        
         String name = getArgument(args, 1);
+        
+        // Check if list already exists
+        if (taskManager.getList(name) != null) {
+            throw new CommandException("List already exists");
+        }
+        
         TaskList taskList = new TaskList(name);
         taskManager.addList(taskList, name);
 

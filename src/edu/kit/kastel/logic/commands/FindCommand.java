@@ -31,16 +31,16 @@ public class FindCommand extends Command {
 
     @Override
     public String executeAdvanced(String[] args) throws CommandException {
+        if (!hasValidArgumentLength(args, 2)) {
+            throw new CommandException("Invalid argument length");
+        }
+        
         List<Task> tasks = new ArrayList<>();
-        if (hasValidArgumentLength(args, 1)) {
-            String partOfName = getArgument(args, 1);
-            for (Task task : taskManager.getAllTasks()) {
-                if (task.getName().contains(partOfName)) {
-                    tasks.add(task);
-                }
+        String partOfName = getArgument(args, 1);
+        for (Task task : taskManager.getAllTasks()) {
+            if (task.getName().contains(partOfName)) {
+                tasks.add(task);
             }
-        } else {
-            throw new CommandException("invalid args");
         }
 
         tasks = filterSubtasksIfParentPresent(tasks);

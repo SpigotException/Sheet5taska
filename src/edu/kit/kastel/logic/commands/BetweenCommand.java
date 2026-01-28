@@ -33,31 +33,31 @@ public class BetweenCommand extends Command {
 
     @Override
     public String executeAdvanced(String[] args) throws CommandException {
-        if (hasValidArgumentLength(args, 2)) {
-            if (taskManager.isValidDateFormat(getArgument(args, 1))
-                    && taskManager.isValidDateFormat(getArgument(args, 2))) {
-
-                LocalDate startDate = LocalDate.parse(getArgument(args, 1));
-                LocalDate endDate = LocalDate.parse(getArgument(args, 2));
-
-                List<Task> taskBetweenDates = new ArrayList<>();
-                for (Task currentTask : taskManager.getAllTasks()) {
-                    LocalDate taskDate = currentTask.getDate();
-
-                    if (taskDate != null && !taskDate.isBefore(startDate) && !taskDate.isAfter(endDate)) {
-                        taskBetweenDates.add(currentTask);
-                    }
-                }
-
-                taskBetweenDates = filterSubtasksIfParentPresent(taskBetweenDates);
-
-                taskBetweenDates.sort(Comparator.comparing(Task::getPriority)
-                        .thenComparingInt(Task::getId));
-                return formatter.formatList(taskBetweenDates, false);
-            }
-        } else {
-            throw new CommandException("Invalid arguments");
+        if (!hasValidArgumentLength(args, 3)) {
+            throw new CommandException("Invalid argument length");
         }
-        return null;
+        
+        if (!taskManager.isValidDateFormat(getArgument(args, 1))
+                || !taskManager.isValidDateFormat(getArgument(args, 2))) {
+            throw new CommandException("Invalid date format");
+        }
+
+        LocalDate startDate = LocalDate.parse(getArgument(args, 1));
+        LocalDate endDate = LocalDate.parse(getArgument(args, 2));
+
+        List<Task> taskBetweenDates = new ArrayList<>();
+        for (Task currentTask : taskManager.getAllTasks()) {
+            LocalDate taskDate = currentTask.getDate();
+
+            if (taskDate != null && !taskDate.isBefore(startDate) && !taskDate.isAfter(endDate)) {
+                taskBetweenDates.add(currentTask);
+            }
+        }
+
+        taskBetweenDates = filterSubtasksIfParentPresent(taskBetweenDates);
+
+        taskBetweenDates.sort(Comparator.comparing(Task::getPriority)
+                .thenComparingInt(Task::getId));
+        return formatter.formatList(taskBetweenDates, false);
     }
 }

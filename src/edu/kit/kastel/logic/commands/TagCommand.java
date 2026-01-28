@@ -44,9 +44,16 @@ public class TagCommand extends Command {
         } else {
             TaskList taskList = taskManager.getList(nameOfTagOrList);
             if (taskList == null) {
-                throw new CommandException("Tasklist does not exist");
+                throw new CommandException("List not found");
             }
-            taskList.addTags(tag);
+            
+            // Tag all tasks in the list
+            for (Task task : taskList.getTasks()) {
+                if (taskManager.getTask(task.getId()) != null) {
+                    task.addTags(tag);
+                }
+            }
+            
             return String.format(SUCCESS_MESSAGE, nameOfTagOrList, tag);
         }
     }

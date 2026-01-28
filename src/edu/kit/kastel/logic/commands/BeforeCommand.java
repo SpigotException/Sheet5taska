@@ -33,27 +33,28 @@ public class BeforeCommand extends Command {
 
     @Override
     public String executeAdvanced(String[] args) throws CommandException {
-        if (hasValidArgumentLength(args, 1)) {
-            if (taskManager.isValidDateFormat(getArgument(args, 1))) {
-                LocalDate endDate = LocalDate.parse(getArgument(args, 1));
-
-                List<Task> tasksBefore = new ArrayList<>();
-                for (Task currentTask : taskManager.getAllTasks()) {
-                    LocalDate taskDate = currentTask.getDate();
-                    if (taskDate != null && !taskDate.isAfter(endDate)) {
-                        tasksBefore.add(currentTask);
-                    }
-                }
-
-                tasksBefore = filterSubtasksIfParentPresent(tasksBefore);
-
-                tasksBefore.sort(Comparator.comparing(Task::getPriority)
-                        .thenComparingInt(Task::getId));
-                return formatter.formatList(tasksBefore, false);
-            }
-        } else {
-            throw new CommandException("Invalid arguments");
+        if (!hasValidArgumentLength(args, 2)) {
+            throw new CommandException("Invalid argument length");
         }
-        return null;
+        
+        if (!taskManager.isValidDateFormat(getArgument(args, 1))) {
+            throw new CommandException("Invalid date format");
+        }
+        
+        LocalDate endDate = LocalDate.parse(getArgument(args, 1));
+
+        List<Task> tasksBefore = new ArrayList<>();
+        for (Task currentTask : taskManager.getAllTasks()) {
+            LocalDate taskDate = currentTask.getDate();
+            if (taskDate != null && !taskDate.isAfter(endDate)) {
+                tasksBefore.add(currentTask);
+            }
+        }
+
+        tasksBefore = filterSubtasksIfParentPresent(tasksBefore);
+
+        tasksBefore.sort(Comparator.comparing(Task::getPriority)
+                .thenComparingInt(Task::getId));
+        return formatter.formatList(tasksBefore, false);
     }
 }

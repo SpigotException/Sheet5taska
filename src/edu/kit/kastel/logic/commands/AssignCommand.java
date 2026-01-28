@@ -43,6 +43,11 @@ public class AssignCommand extends Command {
 
         String childIdStr = getArgument(args, 1);
         String targetStr = getArgument(args, 2);
+        
+        // Validate that childIdStr is a number
+        if (!childIdStr.matches("-?\\d+")) {
+            throw new CommandException("Invalid task ID");
+        }
 
         if (targetStr.matches("-?\\d+")) {
             int childId = Integer.parseInt(childIdStr);

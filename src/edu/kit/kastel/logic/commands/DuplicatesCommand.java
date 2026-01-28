@@ -34,7 +34,7 @@ public class DuplicatesCommand extends Command {
 
     @Override
     public String executeAdvanced(String[] args) throws CommandException {
-        if (!hasValidArgumentLength(args, 1)) {
+        if (args.length != 1) {
             throw new CommandException("Invalid argument length");
         }
 
@@ -73,6 +73,6 @@ public class DuplicatesCommand extends Command {
         if (d1 != null && d2 != null) {
             return d1.equals(d2);
         }
-        return true;
+        return d1 == null && d2 == null;
     }
 }

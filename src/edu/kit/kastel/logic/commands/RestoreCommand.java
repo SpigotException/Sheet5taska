@@ -31,9 +31,16 @@ public class RestoreCommand extends Command {
             throw new CommandException("Invalid argument length");
         }
 
+        String idString = getArgument(args, 1);
+        
+        // Check if argument is actually a number (task ID)
+        if (!idString.matches("-?\\d+")) {
+            throw new CommandException("Invalid task ID");
+        }
+
         int id;
         try {
-            id = Integer.parseInt(getArgument(args, 1));
+            id = Integer.parseInt(idString);
         } catch (NumberFormatException e) {
             throw new CommandException("Id is not a number");
         }
