@@ -1,26 +1,7 @@
 package edu.kit.kastel.io;
 
 import edu.kit.kastel.TaskManager;
-import edu.kit.kastel.logic.commands.AddListCommand;
-import edu.kit.kastel.logic.commands.AddTaskCommand;
-import edu.kit.kastel.logic.commands.AssignCommand;
-import edu.kit.kastel.logic.commands.BeforeCommand;
-import edu.kit.kastel.logic.commands.BetweenCommand;
-import edu.kit.kastel.logic.commands.ChangeDateCommand;
-import edu.kit.kastel.logic.commands.ChangePriorityCommand;
-import edu.kit.kastel.logic.commands.Command;
-import edu.kit.kastel.logic.commands.CommandException;
-import edu.kit.kastel.logic.commands.DeleteCommand;
-import edu.kit.kastel.logic.commands.DuplicatesCommand;
-import edu.kit.kastel.logic.commands.FindCommand;
-import edu.kit.kastel.logic.commands.ListCommand;
-import edu.kit.kastel.logic.commands.RestoreCommand;
-import edu.kit.kastel.logic.commands.ShowCommand;
-import edu.kit.kastel.logic.commands.TagCommand;
-import edu.kit.kastel.logic.commands.TaggedWithCommand;
-import edu.kit.kastel.logic.commands.TodoCommand;
-import edu.kit.kastel.logic.commands.ToggleCommand;
-import edu.kit.kastel.logic.commands.UpcomingCommand;
+import edu.kit.kastel.logic.commands.*;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -70,6 +51,7 @@ public class CommandHandler {
         addCommand(new TaggedWithCommand(this, taskManager, formatter));
         addCommand(new ListCommand(this, taskManager, formatter));
         addCommand(new UpcomingCommand(this, taskManager, formatter));
+        addCommand(new QuitCommand(this,taskManager));
     }
 
     private void addCommand(Command command) {
