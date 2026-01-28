@@ -14,7 +14,6 @@ import java.util.List;
  * The type Upcoming command.
  *
  * @author urqwq
- *
  */
 public class UpcomingCommand extends Command {
     private static final String COMMAND_NAME = "upcoming";

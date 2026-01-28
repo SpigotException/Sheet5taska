@@ -13,7 +13,6 @@ import java.util.List;
  * The type List command.
  *
  * @author urqwq
- *
  */
 public class ListCommand extends Command {
     private static final String COMMAND_NAME = "list";

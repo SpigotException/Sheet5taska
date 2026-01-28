@@ -14,7 +14,6 @@ import java.util.List;
  * The type Before command.
  *
  * @author urqwq
- *
  */
 public class BeforeCommand extends Command {
     private static final String COMMAND_NAME = "before";

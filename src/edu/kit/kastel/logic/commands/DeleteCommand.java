@@ -10,7 +10,6 @@ import java.util.List;
  * The type Delete command.
  *
  * @author urqwq
- *
  */
 public class DeleteCommand extends Command {
     private static final String COMMAND_NAME = "delete";

@@ -4,7 +4,6 @@ package edu.kit.kastel.logic.tasks;
  * The enum Priority.
  *
  * @author urqwq
- *
  */
 public enum Priority {
 

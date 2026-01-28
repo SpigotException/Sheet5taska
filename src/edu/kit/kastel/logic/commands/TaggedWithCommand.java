@@ -12,7 +12,6 @@ import java.util.List;
  * The type Tagged with command.
  *
  * @author urqwq
- *
  */
 public class TaggedWithCommand extends Command {
     private static final String COMMAND_NAME = "tagged-with";

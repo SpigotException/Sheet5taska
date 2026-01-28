@@ -9,12 +9,19 @@ import java.time.LocalDate;
 
 /**
  * The type Add task command.
+ *
  * @author urqwq
  */
 public class AddTaskCommand extends Command {
     private static final String COMMAND_NAME = "add";
     private static final String SUCCESS_MESSAGE = "added %d: %s";
 
+    /**
+     * Instantiates a new Add task command.
+     *
+     * @param commandHandler the command handler
+     * @param taskManager    the task manager
+     */
     public AddTaskCommand(CommandHandler commandHandler, TaskManager taskManager) {
         super(commandHandler, taskManager, COMMAND_NAME);
     }

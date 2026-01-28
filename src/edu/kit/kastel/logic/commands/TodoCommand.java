@@ -14,7 +14,6 @@ import java.util.List;
  * e type Todo command.
  *
  * @author urqwq
- *
  */
 public class TodoCommand extends Command {
     private static final String COMMAND_NAME = "todo";

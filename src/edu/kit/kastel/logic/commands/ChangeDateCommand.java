@@ -10,7 +10,6 @@ import java.time.LocalDate;
  * The type Change date command.
  *
  * @author urqwq
- *
  */
 public class ChangeDateCommand extends Command {
     private static final String COMMAND_NAME = "change-date";

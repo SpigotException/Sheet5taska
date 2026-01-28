@@ -12,7 +12,6 @@ import java.util.List;
  * The type Find command.
  *
  * @author urqwq
- *
  */
 public class FindCommand extends Command {
     private static final String COMMAND_NAME = "find";

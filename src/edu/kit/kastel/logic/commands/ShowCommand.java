@@ -10,7 +10,6 @@ import edu.kit.kastel.logic.tasks.Task;
  * The type Show command.
  *
  * @author urqwq
- *
  */
 public class ShowCommand extends Command {
 

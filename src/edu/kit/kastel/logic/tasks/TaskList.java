@@ -9,7 +9,6 @@ import java.util.Set;
  * The type Task list.
  *
  * @author urqwq
- *
  */
 public class TaskList {
     private ArrayList<Task> tasksList = new ArrayList<>();

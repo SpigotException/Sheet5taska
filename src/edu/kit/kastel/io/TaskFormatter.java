@@ -6,7 +6,6 @@ import edu.kit.kastel.logic.tasks.Task;
  * The interface Task formatter.
  *
  * @author urqwq
- *
  */
 public interface TaskFormatter {
     /**

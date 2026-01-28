@@ -9,7 +9,6 @@ import edu.kit.kastel.logic.tasks.TaskList;
  * The type Tag command.
  *
  * @author urqwq
- *
  */
 public class TagCommand extends Command {
     private static final String COMMAND_NAME = "tag";

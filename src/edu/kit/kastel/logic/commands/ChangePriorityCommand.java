@@ -9,7 +9,6 @@ import edu.kit.kastel.logic.tasks.Task;
  * The type Change priority command.
  *
  * @author urqwq
- *
  */
 public class ChangePriorityCommand extends Command {
     private static final String COMMAND_NAME = "change-priority";

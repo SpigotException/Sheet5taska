@@ -10,7 +10,6 @@ import java.util.List;
  * The type Restore command.
  *
  * @author urqwq
- *
  */
 public class RestoreCommand extends Command {
     private static final String COMMAND_NAME = "restore";

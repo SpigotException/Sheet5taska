@@ -4,7 +4,6 @@ package edu.kit.kastel.logic.commands;
  * The type Command exception.
  *
  * @author urqwq
- *
  */
 public class CommandException extends Exception {
     /**

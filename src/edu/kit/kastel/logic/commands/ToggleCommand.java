@@ -8,7 +8,6 @@ import edu.kit.kastel.logic.tasks.Task;
  * The type Toggle command.
  *
  * @author urqwq
- *
  */
 public class ToggleCommand extends Command {
     private static final String COMMAND_NAME = "toggle";

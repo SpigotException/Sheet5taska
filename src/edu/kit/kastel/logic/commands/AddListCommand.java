@@ -6,6 +6,7 @@ import edu.kit.kastel.logic.tasks.TaskList;
 
 /**
  * The type Add list command.
+ *
  * @author urqwq
  */
 public class AddListCommand extends Command {

@@ -10,7 +10,6 @@ import java.util.Set;
  * The type Task.
  *
  * @author urqwq
- *
  */
 public class Task {
     private int id;

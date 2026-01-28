@@ -13,6 +13,7 @@ import java.util.List;
 
 /**
  * The type Task manager.
+ *
  * @author urqwq
  */
 public class TaskManager {
@@ -20,17 +21,36 @@ public class TaskManager {
     private HashMap<String, TaskList> allLists = new HashMap<>();
     private HashMap<Integer, Task> recycleBin = new HashMap<>();
 
+    /**
+     * Add task.
+     *
+     * @param task the task
+     * @param id   the id
+     */
     public void addTask(Task task, int id) {
         allTasks.put(id, task);
     }
 
+    /**
+     * Gets task from bin.
+     *
+     * @param id the id
+     * @return the task from bin
+     */
     public Task getTaskFromBin(int id) {
         return recycleBin.get(id);
     }
 
+    /**
+     * Restore task.
+     *
+     * @param id the id
+     */
     public void restoreTask(int id) {
         Task task = recycleBin.get(id);
-        if (task == null) return;
+        if (task == null) {
+            return;
+        }
 
         Task parent = task.getParent();
         if (parent != null) {
@@ -42,24 +62,56 @@ public class TaskManager {
         recycleBin.remove(id);
     }
 
+    /**
+     * Delete task.
+     *
+     * @param id   the id
+     * @param task the task
+     */
     public void deleteTask(int id, Task task) {
         recycleBin.put(id, task);
         allTasks.remove(id);
     }
 
+    /**
+     * Gets max id of tasks.
+     *
+     * @return the max id of tasks
+     */
     public int getMaxIdOfTasks() {
-        if (allTasks.isEmpty()) return 0;
+        if (allTasks.isEmpty()) {
+            return 0;
+        }
         return Collections.max(allTasks.keySet());
     }
 
+    /**
+     * Add list.
+     *
+     * @param taskList the task list
+     * @param name     the name
+     */
     public void addList(TaskList taskList, String name) {
         allLists.put(name, taskList);
     }
 
+    /**
+     * Gets task.
+     *
+     * @param id the id
+     * @return the task
+     */
     public Task getTask(int id) {
         return allTasks.get(id);
     }
 
+    /**
+     * Gets task by string.
+     *
+     * @param taskIdAsString the task id as string
+     * @return the task by string
+     * @throws CommandException the command exception
+     */
     public Task getTaskByString(String taskIdAsString) throws CommandException {
         try {
             int taskId = Integer.parseInt(taskIdAsString);
@@ -69,12 +121,26 @@ public class TaskManager {
         }
     }
 
+    /**
+     * Gets list.
+     *
+     * @param name the name
+     * @return the list
+     */
     public TaskList getList(String name) {
         return allLists.get(name);
     }
 
+    /**
+     * Is valid date format boolean.
+     *
+     * @param dateStr the date str
+     * @return the boolean
+     */
     public boolean isValidDateFormat(String dateStr) {
-        if (dateStr == null) return false;
+        if (dateStr == null) {
+            return false;
+        }
         try {
             LocalDate.parse(dateStr);
             return true;
@@ -83,6 +149,11 @@ public class TaskManager {
         }
     }
 
+    /**
+     * Gets all parent task.
+     *
+     * @return the all parent task
+     */
     public List<Task> getAllParentTask() {
         List<Task> result = new ArrayList<>();
         for (Task currenTask : allTasks.values()) {
@@ -93,6 +164,11 @@ public class TaskManager {
         return result;
     }
 
+    /**
+     * Gets all tasks.
+     *
+     * @return the all tasks
+     */
     public java.util.Collection<Task> getAllTasks() {
         return allTasks.values();
     }
