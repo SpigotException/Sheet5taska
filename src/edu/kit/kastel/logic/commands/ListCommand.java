@@ -1,3 +1,4 @@
+
 package edu.kit.kastel.logic.commands;
 
 import edu.kit.kastel.TaskManager;
@@ -53,8 +54,7 @@ public class ListCommand extends Command {
 
         activeTasksInList = filterSubtasksIfParentPresent(activeTasksInList);
 
-        activeTasksInList.sort(Comparator.comparing(Task::getPriority)
-                .thenComparingInt(Task::getId));
+        activeTasksInList.sort(Comparator.comparing(Task::getPriority));
 
         return formatter.formatList(activeTasksInList, false);
     }

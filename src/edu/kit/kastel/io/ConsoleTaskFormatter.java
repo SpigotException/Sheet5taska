@@ -1,3 +1,4 @@
+
 package edu.kit.kastel.io;
 
 import edu.kit.kastel.TaskManager;
@@ -62,8 +63,7 @@ public class ConsoleTaskFormatter implements TaskFormatter {
 
         List<Task> sortedSubtasks = new ArrayList<>(task.getSubTasks());
 
-        sortedSubtasks.sort(Comparator.comparing(Task::getPriority)
-                .thenComparingInt(Task::getId));
+        sortedSubtasks.sort(Comparator.comparing(Task::getPriority));
 
         for (Task child : sortedSubtasks) {
             if (taskManager != null && taskManager.getTask(child.getId()) == null) {
