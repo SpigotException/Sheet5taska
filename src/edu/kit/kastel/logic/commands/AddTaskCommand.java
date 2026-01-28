@@ -52,6 +52,9 @@ public class AddTaskCommand extends Command {
 
             Priority prio = Priority.getPriorityFromString(arg2);
             if (prio == null) {
+                if (taskManager.isValidDateFormat(arg2)) {
+                    throw new CommandException("Priority specified twice or invalid order (Priority must come before Date)");
+                }
                 throw new CommandException("Invalid priority: " + arg2);
             }
             task.setPriority(prio);

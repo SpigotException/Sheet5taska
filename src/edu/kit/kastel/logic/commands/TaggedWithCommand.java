@@ -46,7 +46,8 @@ public class TaggedWithCommand extends Command {
 
         tasksTaggedWith = filterSubtasksIfParentPresent(tasksTaggedWith);
 
-        tasksTaggedWith.sort(Comparator.comparing(Task::getPriority).thenComparingInt(Task::getId));
+        tasksTaggedWith.sort(Comparator.comparing(Task::getPriority)
+                .thenComparingInt(Task::getId));
 
         return formatter.formatList(tasksTaggedWith, false);
     }

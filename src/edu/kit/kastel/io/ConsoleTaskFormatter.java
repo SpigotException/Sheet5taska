@@ -7,6 +7,7 @@ import edu.kit.kastel.logic.tasks.Task;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.TreeSet;
 
 /**
  * The type Console task formatter.
@@ -51,7 +52,8 @@ public class ConsoleTaskFormatter implements TaskFormatter {
         }
 
         if (hasTags) {
-            sb.append(" (").append(String.join(", ", task.getTags())).append(")");
+            TreeSet<String> sortedTags = new TreeSet<>(task.getTags());
+            sb.append(" (").append(String.join(", ", sortedTags)).append(")");
         }
 
         if (hasDate) {
@@ -60,7 +62,8 @@ public class ConsoleTaskFormatter implements TaskFormatter {
 
         List<Task> sortedSubtasks = new ArrayList<>(task.getSubTasks());
 
-        sortedSubtasks.sort(Comparator.comparing(Task::getPriority));
+        sortedSubtasks.sort(Comparator.comparing(Task::getPriority)
+                .thenComparingInt(Task::getId));
 
         for (Task child : sortedSubtasks) {
             if (taskManager != null && taskManager.getTask(child.getId()) == null) {

@@ -6,7 +6,6 @@ package edu.kit.kastel.logic.tasks;
  * @author urqwq
  */
 public enum Priority {
-
     /**
      * Hi priority.
      */
@@ -25,10 +24,10 @@ public enum Priority {
     NO;
 
     /**
-     * Get priority from string priority.
+     * Gets priority from string.
      *
      * @param input the input
-     * @return the priority or null if invalid
+     * @return the priority from string
      */
     public static Priority getPriorityFromString(String input) {
         if (input.equalsIgnoreCase("HI")) {

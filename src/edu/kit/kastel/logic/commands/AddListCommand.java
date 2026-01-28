@@ -25,7 +25,7 @@ public class AddListCommand extends Command {
 
     @Override
     public String executeAdvanced(String[] args) throws CommandException {
-        if (args.length != 2) {
+        if (!hasValidArgumentLength(args, 2)) {
             throw new CommandException("Invalid argument length");
         }
         String name = getArgument(args, 1);
