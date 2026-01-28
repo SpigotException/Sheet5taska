@@ -1,4 +1,3 @@
-
 package edu.kit.kastel;
 
 import edu.kit.kastel.logic.commands.CommandException;
@@ -11,6 +10,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Collections;
 import java.util.List;
+import java.util.Collection;
 
 /**
  * The type Task manager.
@@ -152,6 +152,15 @@ public class TaskManager {
      */
     public TaskList getList(String name) {
         return allLists.get(name);
+    }
+
+    /**
+     * Gets all lists.
+     *
+     * @return the collection of all task lists
+     */
+    public Collection<TaskList> getTaskLists() {
+        return allLists.values();
     }
 
     /**

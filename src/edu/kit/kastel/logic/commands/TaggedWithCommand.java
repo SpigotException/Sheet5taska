@@ -4,10 +4,13 @@ import edu.kit.kastel.TaskManager;
 import edu.kit.kastel.io.CommandHandler;
 import edu.kit.kastel.io.TaskFormatter;
 import edu.kit.kastel.logic.tasks.Task;
-import java.util.Comparator;
+import edu.kit.kastel.logic.tasks.TaskList;
 
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /**
  * The type Tagged with command.
@@ -43,12 +46,28 @@ public class TaggedWithCommand extends Command {
             throw new CommandException("Invalid tag format");
         }
 
-        List<Task> tasksTaggedWith = new ArrayList<>();
-        for (Task task : taskManager.getAllTasks()) {
-            if (task.getTags().contains(tag)) {
-                tasksTaggedWith.add(task);
+        Set<Task> foundTasks = new HashSet<>();
+
+        // 1. Suche in getaggten Listen
+        for (TaskList list : taskManager.getTaskLists()) {
+            if (list.getTags().contains(tag)) {
+                for (Task task : list.getTasks()) {
+                    // Sicherstellen, dass die Aufgabe noch aktiv ist (nicht gelöscht)
+                    if (taskManager.getTask(task.getId()) != null) {
+                        foundTasks.add(task);
+                    }
+                }
             }
         }
+
+        // 2. Suche in direkt getaggten Aufgaben
+        for (Task task : taskManager.getAllTasks()) {
+            if (task.getTags().contains(tag)) {
+                foundTasks.add(task);
+            }
+        }
+
+        List<Task> tasksTaggedWith = new ArrayList<>(foundTasks);
 
         tasksTaggedWith = filterSubtasksIfParentPresent(tasksTaggedWith);
 
