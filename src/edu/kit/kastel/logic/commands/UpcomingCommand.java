@@ -1,3 +1,4 @@
+
 package edu.kit.kastel.logic.commands;
 
 import edu.kit.kastel.TaskManager;
@@ -33,29 +34,32 @@ public class UpcomingCommand extends Command {
 
     @Override
     public String executeAdvanced(String[] args) throws CommandException {
-        if (hasValidArgumentLength(args, 1)) {
-            if (taskManager.isValidDateFormat(getArgument(args, 1))) {
-                LocalDate startDate = LocalDate.parse(getArgument(args, 1));
-                LocalDate endDate = startDate.plusDays(6);
-
-                List<Task> tasksInTheNextWeek = new ArrayList<>();
-
-                for (Task currentTask : taskManager.getAllTasks()) {
-                    LocalDate taskDate = currentTask.getDate();
-                    if (taskDate != null && !taskDate.isBefore(startDate) && !taskDate.isAfter(endDate)) {
-                        tasksInTheNextWeek.add(currentTask);
-                    }
-                }
-
-                tasksInTheNextWeek = filterSubtasksIfParentPresent(tasksInTheNextWeek);
-
-                tasksInTheNextWeek.sort(Comparator.comparing(Task::getPriority)
-                        .thenComparingInt(Task::getId));
-                return formatter.formatList(tasksInTheNextWeek, false);
-            }
-        } else {
+        if (args.length != 2) {
             throw new CommandException("Invalid arguments");
         }
-        return null;
+
+        String dateArg = getArgument(args, 1);
+
+        if (taskManager.isValidDateFormat(dateArg)) {
+            LocalDate startDate = LocalDate.parse(dateArg);
+            LocalDate endDate = startDate.plusDays(6);
+
+            List<Task> tasksInTheNextWeek = new ArrayList<>();
+
+            for (Task currentTask : taskManager.getAllTasks()) {
+                LocalDate taskDate = currentTask.getDate();
+                if (taskDate != null && !taskDate.isBefore(startDate) && !taskDate.isAfter(endDate)) {
+                    tasksInTheNextWeek.add(currentTask);
+                }
+            }
+
+            tasksInTheNextWeek = filterSubtasksIfParentPresent(tasksInTheNextWeek);
+
+            tasksInTheNextWeek.sort(Comparator.comparing(Task::getPriority)
+                    .thenComparingInt(Task::getId));
+            return formatter.formatList(tasksInTheNextWeek, false);
+        } else {
+            throw new CommandException("Invalid date format");
+        }
     }
 }
