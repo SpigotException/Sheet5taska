@@ -1,6 +1,6 @@
 package edu.kit.kastel.io;
 
-import edu.kit.kastel.TaskManager; // Import hinzufügen
+import edu.kit.kastel.TaskManager;
 import edu.kit.kastel.logic.tasks.Priority;
 import edu.kit.kastel.logic.tasks.Task;
 
@@ -59,8 +59,10 @@ public class ConsoleTaskFormatter implements TaskFormatter {
         }
 
         List<Task> sortedSubtasks = new ArrayList<>(task.getSubTasks());
-        sortedSubtasks.sort(Comparator.comparing(Task::getPriority)
-                .thenComparingInt(Task::getId));
+
+        // FIX: Nur nach Priorität sortieren. Danach gilt die Einfügereihenfolge (Listen-Order).
+        // Sortierung nach ID entfernt, da wiederhergestellte Aufgaben ans Ende sollen.
+        sortedSubtasks.sort(Comparator.comparing(Task::getPriority));
 
         for (Task child : sortedSubtasks) {
             if (taskManager != null && taskManager.getTask(child.getId()) == null) {
