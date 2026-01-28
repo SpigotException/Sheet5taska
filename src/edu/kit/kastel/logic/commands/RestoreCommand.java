@@ -1,0 +1,57 @@
+package edu.kit.kastel.logic.commands;
+
+import edu.kit.kastel.TaskManager;
+import edu.kit.kastel.io.CommandHandler;
+import edu.kit.kastel.logic.tasks.Task;
+
+import java.util.List;
+
+/**
+ * The type Restore command.
+ *
+ * @author urqwq
+ *
+ */
+public class RestoreCommand extends Command {
+    private static final String COMMAND_NAME = "restore";
+    private static final String SUCCESS_MESSAGE = "restored %s and %d subtasks";
+
+    /**
+     * Instantiates a new Restore command.
+     *
+     * @param commandHandler the command handler
+     * @param taskManager    the task manager
+     */
+    public RestoreCommand(CommandHandler commandHandler, TaskManager taskManager) {
+        super(commandHandler, taskManager, COMMAND_NAME);
+    }
+
+    @Override
+    public String executeAdvanced(String[] args) {
+        if (!hasValidArgumentLength(args, 2)) {
+            throw new CommandException("Invalid argument length");
+        }
+
+        int id;
+        try {
+            id = Integer.parseInt(getArgument(args, 1));
+        } catch (NumberFormatException e) {
+            throw new CommandException("Invalid ID format");
+        }
+
+        Task rootTask = taskManager.getTaskFromBin(id);
+        if (rootTask == null) {
+            throw new CommandException("Task not found in recycle bin");
+        }
+
+        String name = rootTask.getName();
+        int subTaskCount = rootTask.getSubtaskCount();
+        List<Task> tasksToRestore = rootTask.returnAllSubTasks();
+
+        for (Task task : tasksToRestore) {
+            taskManager.restoreTask(task.getId());
+        }
+
+        return String.format(SUCCESS_MESSAGE, name, subTaskCount);
+    }
+}

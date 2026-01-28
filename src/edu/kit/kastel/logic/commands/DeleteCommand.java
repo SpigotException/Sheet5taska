@@ -1,0 +1,50 @@
+package edu.kit.kastel.logic.commands;
+
+import edu.kit.kastel.TaskManager;
+import edu.kit.kastel.io.CommandHandler;
+import edu.kit.kastel.logic.tasks.Task;
+
+import java.util.List;
+
+/**
+ * The type Delete command.
+ *
+ * @author urqwq
+ *
+ */
+public class DeleteCommand extends Command {
+    private static final String COMMAND_NAME = "delete";
+    private static final String SUCCESS_MESSAGE = "deleted %s and %d subtasks";
+
+    /**
+     * Instantiates a new Delete command.
+     *
+     * @param commandHandler the command handler
+     * @param taskManager    the task manager
+     */
+    public DeleteCommand(CommandHandler commandHandler, TaskManager taskManager) {
+        super(commandHandler, taskManager, COMMAND_NAME);
+    }
+
+    @Override
+    public String executeAdvanced(String[] args) {
+        if (!hasValidArgumentLength(args, 2)) {
+            throw new CommandException("Invalid argument length");
+        }
+
+        Task task = taskManager.getTaskByString(getArgument(args, 1));
+        if (task == null) {
+            throw new CommandException("Task not Found");
+        }
+
+        String name = task.getName();
+        int count = task.getSubtaskCount();
+
+        List<Task> allSubTasks = task.returnAllSubTasks();
+        for (Task currentTask : allSubTasks) {
+            taskManager.deleteTask(currentTask.getId(), currentTask);
+        }
+
+        return String.format(SUCCESS_MESSAGE, name, count);
+    }
+}

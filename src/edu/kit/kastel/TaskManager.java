@@ -1,0 +1,184 @@
+package edu.kit.kastel;
+
+import edu.kit.kastel.logic.commands.CommandException;
+import edu.kit.kastel.logic.tasks.Task;
+import edu.kit.kastel.logic.tasks.TaskList;
+
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Collections;
+import java.util.List;
+
+/**
+ * The type Task manager.
+ *
+ * @author urqwq
+ */
+public class TaskManager {
+    private HashMap<Integer, Task> allTasks = new HashMap<>();
+    private HashMap<String, TaskList> allLists = new HashMap<>();
+    private HashMap<Integer, Task> recycleBin = new HashMap<>();
+
+    /**
+     * Add task.
+     *
+     * @param task the task
+     * @param id   the id
+     */
+    public void addTask(Task task, int id) {
+        allTasks.put(id, task);
+    }
+
+    /**
+     * Gets task from bin.
+     *
+     * @param id the id
+     * @return the task from bin
+     */
+    public Task getTaskFromBin(int id) {
+        return recycleBin.get(id);
+    }
+
+    /**
+     * Restore task.
+     *
+     * @param id the id
+     */
+    public void restoreTask(int id) {
+        Task task = recycleBin.get(id);
+        if (task == null) {
+            return;
+        }
+
+        Task parent = task.getParent();
+        if (parent != null) {
+            if (!allTasks.containsKey(parent.getId())) {
+                task.setParent(null);
+            }
+        }
+
+        allTasks.put(task.getId(), task);
+        recycleBin.remove(id);
+    }
+
+    /**
+     * Delete task.
+     *
+     * @param id   the id
+     * @param task the task
+     */
+    public void deleteTask(int id, Task task) {
+        recycleBin.put(id, task);
+        allTasks.remove(id);
+    }
+
+    /**
+     * Gets max id of tasks.
+     *
+     * @return the max id of tasks
+     */
+    public int getMaxIdOfTasks() {
+        if (allTasks.isEmpty()) {
+            return 0;
+        } else {
+            return Collections.max(allTasks.keySet());
+        }
+    }
+
+    /**
+     * Add list.
+     *
+     * @param taskList the task list
+     * @param name     the name
+     */
+    public void addList(TaskList taskList, String name) {
+        allLists.put(name, taskList);
+    }
+
+    /**
+     * Gets task.
+     *
+     * @param id the id
+     * @return the task
+     */
+    public Task getTask(int id) {
+        return allTasks.get(id);
+    }
+
+
+    /**
+     * Gets task by string.
+     *
+     * @param taskIdAsString the task id as string
+     * @return the task by string
+     * @throws CommandException the command exception
+     */
+    public Task getTaskByString(String taskIdAsString) throws CommandException {
+        int taskId = 0;
+        try {
+            taskId = Integer.parseInt(taskIdAsString);
+        } catch (NumberFormatException numberFormatException) {
+            throw new CommandException("The Id is not a number.");
+        }
+        return this.getTask(taskId);
+    }
+
+    /**
+     * Gets list.
+     *
+     * @param name the name
+     * @return the list
+     */
+    public TaskList getList(String name) {
+        return allLists.get(name);
+    }
+
+    /**
+     * Is valid date format boolean.
+     *
+     * @param dateStr the date str
+     * @return the boolean
+     */
+    public boolean isValidDateFormat(String dateStr) {
+        if (dateStr != null) {
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd")
+                    .withResolverStyle(ResolverStyle.STRICT);
+            try {
+                LocalDate.parse(dateStr, formatter);
+                return true;
+            } catch (DateTimeParseException e) {
+                return false;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Gets all parent task.
+     *
+     * @return the all parent task
+     */
+    public List<Task> getAllParentTask() {
+        List<Task> result = new ArrayList<>();
+        for (Task currenTask : allTasks.values()) {
+            if (currenTask.getParent() == null) {
+                result.add(currenTask);
+            }
+        }
+        return result;
+    }
+
+    /**
+     * Gets all tasks.
+     *
+     * @return the all tasks
+     */
+    public java.util.Collection<Task> getAllTasks() {
+        return allTasks.values();
+    }
+
+}
