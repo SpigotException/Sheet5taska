@@ -44,7 +44,7 @@ public class RestoreCommand extends Command {
         }
 
         String name = task.getName();
-        int count = task.getSubtaskCount();
+        int count = countRestoredSubtasks(task);
 
         restoreRecursively(task);
 
@@ -60,5 +60,22 @@ public class RestoreCommand extends Command {
         if (taskManager.getTaskFromBin(task.getId()) != null) {
             taskManager.restoreTask(task.getId());
         }
+    }
+
+    /**
+     * Counts the number of subtasks that are currently in the recycle bin.
+     *
+     * @param task the task to check subtasks for
+     * @return the count of subtasks in the bin
+     */
+    private int countRestoredSubtasks(Task task) {
+        int count = 0;
+        for (Task sub : task.getSubTasks()) {
+            if (taskManager.getTaskFromBin(sub.getId()) != null) {
+                count++;
+            }
+            count += countRestoredSubtasks(sub);
+        }
+        return count;
     }
 }

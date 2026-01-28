@@ -86,6 +86,7 @@ public abstract class Command {
     /**
      * Filters out tasks whose parents (or ancestors) are already in the list.
      * This prevents double listing of subtasks.
+     * Also filters out "orphan" tasks whose parents are not active in the task manager.
      *
      * @param tasks the list of tasks to filter
      * @return the filtered list
@@ -102,7 +103,18 @@ public abstract class Command {
                 }
                 parent = parent.getParent();
             }
-            if (!ancestorInList) {
+
+            boolean isOrphan = false;
+            Task p = task.getParent();
+            while (p != null) {
+                if (taskManager.getTask(p.getId()) == null) {
+                    isOrphan = true;
+                    break;
+                }
+                p = p.getParent();
+            }
+
+            if (!ancestorInList && !isOrphan) {
                 result.add(task);
             }
         }
