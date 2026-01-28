@@ -1,3 +1,4 @@
+
 package edu.kit.kastel.logic.tasks;
 
 import java.util.ArrayList;
@@ -61,4 +62,14 @@ public class TaskList {
     public List<Task> getTasks() {
         return tasksList;
     }
+
+    /**
+     * Gets tags.
+     *
+     * @return the tags
+     */
+    public Set<String> getTags() {
+        return tags;
+    }
+
 }

@@ -1,3 +1,5 @@
+
+
 package edu.kit.kastel.logic.commands;
 
 import edu.kit.kastel.TaskManager;
@@ -39,6 +41,9 @@ public class TagCommand extends Command {
             if (task == null) {
                 throw new CommandException("Task not found");
             }
+            if (task.getTags().contains(tag)) {
+                throw new CommandException("Task already has this tag");
+            }
             task.addTags(tag);
             return String.format(SUCCESS_MESSAGE, task.getName(), tag);
         } else {
@@ -46,8 +51,12 @@ public class TagCommand extends Command {
             if (taskList == null) {
                 throw new CommandException("Tasklist does not exist");
             }
+            if (taskList.getTags().contains(tag)) {
+                throw new CommandException("List already has this tag");
+            }
             taskList.addTags(tag);
             return String.format(SUCCESS_MESSAGE, nameOfTagOrList, tag);
         }
     }
+
 }

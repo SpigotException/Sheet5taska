@@ -1,3 +1,4 @@
+
 package edu.kit.kastel.logic.commands;
 
 import edu.kit.kastel.TaskManager;
@@ -34,7 +35,7 @@ public class DuplicatesCommand extends Command {
 
     @Override
     public String executeAdvanced(String[] args) throws CommandException {
-        if (!hasValidArgumentLength(args, 1)) {
+        if (args.length != 1) {
             throw new CommandException("Invalid argument length");
         }
 

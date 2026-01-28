@@ -1,3 +1,4 @@
+
 package edu.kit.kastel.logic.commands;
 
 import edu.kit.kastel.TaskManager;
@@ -9,6 +10,7 @@ import java.util.List;
 
 /**
  * The type Restore command.
+ *
  * @author urqwq
  */
 public class RestoreCommand extends Command {
@@ -27,7 +29,7 @@ public class RestoreCommand extends Command {
 
     @Override
     public String executeAdvanced(String[] args) throws CommandException {
-        if (!hasValidArgumentLength(args, 2)) {
+        if (args.length != 2) {
             throw new CommandException("Invalid argument length");
         }
 

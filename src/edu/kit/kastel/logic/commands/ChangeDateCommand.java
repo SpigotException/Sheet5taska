@@ -1,3 +1,4 @@
+
 package edu.kit.kastel.logic.commands;
 
 import edu.kit.kastel.TaskManager;
@@ -28,23 +29,23 @@ public class ChangeDateCommand extends Command {
 
     @Override
     public String executeAdvanced(String[] args) throws CommandException {
-        if (hasValidArgumentLength(args, 3)) {
-            String idString = getArgument(args, 1);
-            String dateString = getArgument(args, 2);
-            Task task = taskManager.getTaskByString(idString);
-
-            if (task == null) {
-                throw new CommandException("Task not found");
-            }
-
-            if (taskManager.isValidDateFormat(dateString)) {
-                task.setDate(LocalDate.parse(dateString));
-                return String.format(SUCCESS_MESSAGE, task.getName(), dateString);
-            } else {
-                throw new CommandException(ERROR_MESSAGE);
-            }
-        } else {
+        if (args.length != 3) {
             throw new CommandException("Invalid argument length");
+        }
+
+        String idString = getArgument(args, 1);
+        String dateString = getArgument(args, 2);
+        Task task = taskManager.getTaskByString(idString);
+
+        if (task == null) {
+            throw new CommandException("Task not found");
+        }
+
+        if (taskManager.isValidDateFormat(dateString)) {
+            task.setDate(LocalDate.parse(dateString));
+            return String.format(SUCCESS_MESSAGE, task.getName(), dateString);
+        } else {
+            throw new CommandException(ERROR_MESSAGE);
         }
     }
 }
