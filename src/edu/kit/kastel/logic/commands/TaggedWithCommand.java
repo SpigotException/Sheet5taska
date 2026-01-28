@@ -48,7 +48,7 @@ public class TaggedWithCommand extends Command {
 
         Set<Task> foundTasks = new HashSet<>();
 
-        // 1. Suche in getaggten Listen
+        // 1. Suche in getaggten Liste
         for (TaskList list : taskManager.getTaskLists()) {
             if (list.getTags().contains(tag)) {
                 for (Task task : list.getTasks()) {
