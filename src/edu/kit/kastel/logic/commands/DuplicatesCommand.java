@@ -58,7 +58,7 @@ public class DuplicatesCommand extends Command {
 
         String idString = sortedIds.stream()
                 .map(String::valueOf)
-                .collect(Collectors.joining(","));
+                .collect(Collectors.joining(", "));
 
         return String.format(SUCCESS_MESSAGE, sortedIds.size(), idString);
     }
