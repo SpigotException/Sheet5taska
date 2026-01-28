@@ -28,7 +28,7 @@ public class DeleteCommand extends Command {
 
     @Override
     public String executeAdvanced(String[] args) throws CommandException {
-        if (!hasValidArgumentLength(args, 2)) {
+        if (args.length != 2) {
             throw new CommandException("Invalid argument length");
         }
 

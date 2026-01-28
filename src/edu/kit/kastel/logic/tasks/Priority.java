@@ -28,21 +28,17 @@ public enum Priority {
      * Get priority from string priority.
      *
      * @param input the input
-     * @return the priority
+     * @return the priority or null if invalid
      */
     public static Priority getPriorityFromString(String input) {
         if (input.equalsIgnoreCase("HI")) {
             return HI;
+        } else if (input.equalsIgnoreCase("MD")) {
+            return MD;
+        } else if (input.equalsIgnoreCase("LO")) {
+            return LO;
         } else {
-            if (input.equalsIgnoreCase("MD")) {
-                return MD;
-            } else {
-                if (input.equalsIgnoreCase("LO")) {
-                    return LO;
-                }
-            }
-            return NO;
-
+            return null;
         }
     }
 }

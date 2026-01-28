@@ -28,33 +28,39 @@ public class AddTaskCommand extends Command {
 
     @Override
     public String executeAdvanced(String[] args) throws CommandException {
-        if (!hasValidArgumentLength(args, 2)) {
+        if (args.length < 2 || args.length > 4) {
             throw new CommandException("Invalid argument length");
         }
 
-        Task task = new Task(taskManager.getMaxIdOfTasks() + 1, args[1]);
+        String name = getArgument(args, 1);
+        Task task = new Task(taskManager.getMaxIdOfTasks() + 1, name);
 
-        for (int i = 2; i < args.length; i++) {
-            String currentArg = getArgument(args, i);
+        if (args.length == 3) {
+            String arg2 = getArgument(args, 2);
+            Priority prio = Priority.getPriorityFromString(arg2);
 
-            Priority prio = Priority.getPriorityFromString(currentArg);
-            if (prio != Priority.NO) {
-                if (task.getPriority() != Priority.NO) {
-                    throw new CommandException("Priority specified twice");
-                }
+            if (prio != null) {
                 task.setPriority(prio);
-                continue;
+            } else if (taskManager.isValidDateFormat(arg2)) {
+                task.setDate(LocalDate.parse(arg2));
+            } else {
+                throw new CommandException("Invalid date format or priority: " + arg2);
             }
+        } else if (args.length == 4) {
+            String arg2 = getArgument(args, 2);
+            String arg3 = getArgument(args, 3);
 
-            if (taskManager.isValidDateFormat(currentArg)) {
-                if (task.getDate() != null) {
-                    throw new CommandException("Date specified twice");
-                }
-                task.setDate(LocalDate.parse(currentArg));
-                continue;
+            Priority prio = Priority.getPriorityFromString(arg2);
+            if (prio == null) {
+                throw new CommandException("Invalid priority: " + arg2);
             }
+            task.setPriority(prio);
 
-            throw new CommandException("Invalid date format or argument: " + currentArg);
+            if (taskManager.isValidDateFormat(arg3)) {
+                task.setDate(LocalDate.parse(arg3));
+            } else {
+                throw new CommandException("Invalid date format: " + arg3);
+            }
         }
 
         taskManager.addTask(task, task.getId());

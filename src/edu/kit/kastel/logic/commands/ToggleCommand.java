@@ -26,7 +26,6 @@ public class ToggleCommand extends Command {
 
     @Override
     public String executeAdvanced(String[] args) throws CommandException {
-        // FIX: Strict check for exactly 2 arguments
         if (args.length != 2) {
             throw new CommandException("Invalid argument length");
         }

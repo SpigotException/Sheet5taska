@@ -32,7 +32,6 @@ public class FindCommand extends Command {
 
     @Override
     public String executeAdvanced(String[] args) throws CommandException {
-        // FIX: Strict check for exactly 2 arguments (command + search string)
         if (args.length != 2) {
             throw new CommandException("invalid args");
         }

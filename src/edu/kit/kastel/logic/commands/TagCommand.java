@@ -1,4 +1,3 @@
-
 package edu.kit.kastel.logic.commands;
 
 import edu.kit.kastel.TaskManager;
@@ -27,13 +26,16 @@ public class TagCommand extends Command {
 
     @Override
     public String executeAdvanced(String[] args) throws CommandException {
-        // FIX: Strict check for exactly 3 arguments
         if (args.length != 3) {
             throw new CommandException("Invalid argument length");
         }
 
         String nameOfTagOrList = getArgument(args, 1);
         String tag = getArgument(args, 2);
+
+        if (!tag.matches("[a-zA-Z0-9]+")) {
+            throw new CommandException("Invalid tag format");
+        }
 
         if (nameOfTagOrList.matches("-?\\d+")) {
             int taskID = Integer.parseInt(nameOfTagOrList);

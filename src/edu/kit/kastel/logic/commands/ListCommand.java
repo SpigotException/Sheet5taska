@@ -7,6 +7,7 @@ import edu.kit.kastel.logic.tasks.Task;
 import edu.kit.kastel.logic.tasks.TaskList;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 /**
@@ -32,7 +33,7 @@ public class ListCommand extends Command {
 
     @Override
     public String executeAdvanced(String[] args) throws CommandException {
-        if (!hasValidArgumentLength(args, 2)) {
+        if (args.length != 2) {
             throw new CommandException("Invalid argument length");
         }
 
@@ -51,6 +52,9 @@ public class ListCommand extends Command {
         }
 
         activeTasksInList = filterSubtasksIfParentPresent(activeTasksInList);
+
+        activeTasksInList.sort(Comparator.comparing(Task::getPriority)
+                .thenComparingInt(Task::getId));
 
         return formatter.formatList(activeTasksInList, false);
     }

@@ -1,4 +1,3 @@
-
 package edu.kit.kastel.logic.commands;
 
 import edu.kit.kastel.TaskManager;
@@ -34,10 +33,8 @@ public class AssignCommand extends Command {
         super(commandHandler, taskManager, COMMAND_NAME);
     }
 
-
     @Override
     public String executeAdvanced(String[] args) throws CommandException {
-        // FIX: Strict check for exactly 3 arguments
         if (args.length != 3) {
             throw new CommandException("Invalid argument length");
         }
@@ -45,18 +42,19 @@ public class AssignCommand extends Command {
         String childIdStr = getArgument(args, 1);
         String targetStr = getArgument(args, 2);
 
+        int childId;
+        try {
+            childId = Integer.parseInt(childIdStr);
+        } catch (NumberFormatException e) {
+            throw new CommandException("Child Id is not a number");
+        }
+
         if (targetStr.matches("-?\\d+")) {
-            int childId = Integer.parseInt(childIdStr);
             int parentId = Integer.parseInt(targetStr);
-
             assignTaskToTask(childId, parentId);
-
             return String.format(SUCCESS_MESSAGE, childTask.getName(), targetTask.getName());
         } else {
-            int childId = Integer.parseInt(childIdStr);
-
             assignTaskToList(targetStr, childId);
-
             return String.format(SUCCESS_MESSAGE, childTask.getName(), targetStr);
         }
     }

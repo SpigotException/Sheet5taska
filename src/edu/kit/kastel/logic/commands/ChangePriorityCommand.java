@@ -1,4 +1,3 @@
-
 package edu.kit.kastel.logic.commands;
 
 import edu.kit.kastel.TaskManager;
@@ -27,9 +26,6 @@ public class ChangePriorityCommand extends Command {
 
     @Override
     public String executeAdvanced(String[] args) throws CommandException {
-        // FIX: Allow exactly 2 or 3 arguments.
-        // 2: change-priority <id> (removes priority)
-        // 3: change-priority <id> <priority> (sets priority)
         if (args.length < 2 || args.length > 3) {
             throw new CommandException("Invalid argument length");
         }
@@ -39,14 +35,17 @@ public class ChangePriorityCommand extends Command {
             throw new CommandException("Task not found");
         }
 
-        // Check if optional priority argument exists
-        String priorityString = getArgument(args, 2);
-
-        if (priorityString == null) {
+        if (args.length == 2) {
             task.setPriority(Priority.NO);
             return String.format(SUCCESS_MESSAGE, task.getName(), "NONE");
         } else {
+            String priorityString = getArgument(args, 2);
             Priority priority = Priority.getPriorityFromString(priorityString);
+
+            if (priority == null) {
+                throw new CommandException("Invalid priority");
+            }
+
             task.setPriority(priority);
             return String.format(SUCCESS_MESSAGE, task.getName(), priority);
         }

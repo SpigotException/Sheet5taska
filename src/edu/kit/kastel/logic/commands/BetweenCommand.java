@@ -34,7 +34,6 @@ public class BetweenCommand extends Command {
 
     @Override
     public String executeAdvanced(String[] args) throws CommandException {
-        // FIX: Strict check for exactly 3 arguments (command + 2 dates)
         if (args.length != 3) {
             throw new CommandException("Invalid arguments");
         }
@@ -42,7 +41,6 @@ public class BetweenCommand extends Command {
         String date1 = getArgument(args, 1);
         String date2 = getArgument(args, 2);
 
-        // FIX: Check validity strictly and throw exception if invalid
         if (taskManager.isValidDateFormat(date1) && taskManager.isValidDateFormat(date2)) {
 
             LocalDate startDate = LocalDate.parse(date1);
