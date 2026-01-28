@@ -50,7 +50,8 @@ public class CommandHandler {
     }
 
     private void initCommands() {
-        TaskFormatter formatter = new ConsoleTaskFormatter();
+        TaskFormatter formatter = new ConsoleTaskFormatter(taskManager);
+
         addCommand(new AddTaskCommand(this, taskManager));
         addCommand(new AssignCommand(this, taskManager));
         addCommand(new AddListCommand(this, taskManager));

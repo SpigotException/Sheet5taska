@@ -1,5 +1,6 @@
 package edu.kit.kastel.io;
 
+import edu.kit.kastel.TaskManager; // Import hinzufügen
 import edu.kit.kastel.logic.tasks.Priority;
 import edu.kit.kastel.logic.tasks.Task;
 
@@ -14,6 +15,17 @@ import java.util.List;
  */
 public class ConsoleTaskFormatter implements TaskFormatter {
 
+    private final TaskManager taskManager;
+
+    /**
+     * Instantiates a new Console task formatter.
+     *
+     * @param taskManager the task manager
+     */
+    public ConsoleTaskFormatter(TaskManager taskManager) {
+        this.taskManager = taskManager;
+    }
+
     @Override
     public String format(Task task) {
         return format(task, 0, false);
@@ -24,11 +36,8 @@ public class ConsoleTaskFormatter implements TaskFormatter {
         StringBuilder sb = new StringBuilder();
 
         sb.append("  ".repeat(depth));
-
         sb.append("- ");
-
         sb.append(task.isDone() ? "[x] " : "[ ] ");
-
         sb.append(task.getName());
 
         if (task.getPriority() != Priority.NO) {
@@ -54,6 +63,10 @@ public class ConsoleTaskFormatter implements TaskFormatter {
                 .thenComparingInt(Task::getId));
 
         for (Task child : sortedSubtasks) {
+            if (taskManager != null && taskManager.getTask(child.getId()) == null) {
+                continue;
+            }
+
             if (hideCompleted && child.isDone()) {
                 continue;
             }

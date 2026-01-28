@@ -16,7 +16,6 @@ import java.util.stream.Collectors;
  * he type Duplicates command.
  *
  * @author urqwq
- *
  */
 public class DuplicatesCommand extends Command {
 
