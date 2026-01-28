@@ -58,9 +58,8 @@ public class TaskManager {
                 parent.addSubtask(task);
             } else if (recycleBin.containsKey(parent.getId())) {
                 Task parentInBin = recycleBin.get(parent.getId());
-                if (!parentInBin.getSubTasks().contains(task)) {
-                    parentInBin.addSubtask(task);
-                }
+                parentInBin.removeSubtask(task);
+                task.setParent(null);
             } else {
                 task.setParent(null);
             }

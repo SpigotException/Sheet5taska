@@ -56,12 +56,13 @@ public class RestoreCommand extends Command {
     }
 
     private void restoreRecursively(Task task) {
+        if (taskManager.getTaskFromBin(task.getId()) != null) {
+            taskManager.restoreTask(task.getId());
+        }
+
         List<Task> allSubTasks = new ArrayList<>(task.getSubTasks());
         for (Task sub : allSubTasks) {
             restoreRecursively(sub);
-        }
-        if (taskManager.getTaskFromBin(task.getId()) != null) {
-            taskManager.restoreTask(task.getId());
         }
     }
 }
