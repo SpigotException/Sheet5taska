@@ -1,3 +1,4 @@
+
 package edu.kit.kastel.logic.commands;
 
 import edu.kit.kastel.TaskManager;
@@ -10,8 +11,7 @@ import java.util.Comparator;
 import java.util.List;
 
 /**
- * h
- * e type Todo command.
+ * The type Todo command.
  *
  * @author urqwq
  */
@@ -33,7 +33,8 @@ public class TodoCommand extends Command {
 
     @Override
     public String executeAdvanced(String[] args) throws CommandException {
-        if (!hasValidArgumentLength(args, 1)) {
+        // FIX: Strict check for exactly 1 argument (just the command itself)
+        if (args.length != 1) {
             throw new CommandException("Invalid argument length");
         }
 

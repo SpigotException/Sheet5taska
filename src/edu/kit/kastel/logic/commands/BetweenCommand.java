@@ -1,3 +1,4 @@
+
 package edu.kit.kastel.logic.commands;
 
 import edu.kit.kastel.TaskManager;
@@ -33,31 +34,36 @@ public class BetweenCommand extends Command {
 
     @Override
     public String executeAdvanced(String[] args) throws CommandException {
-        if (hasValidArgumentLength(args, 2)) {
-            if (taskManager.isValidDateFormat(getArgument(args, 1))
-                    && taskManager.isValidDateFormat(getArgument(args, 2))) {
-
-                LocalDate startDate = LocalDate.parse(getArgument(args, 1));
-                LocalDate endDate = LocalDate.parse(getArgument(args, 2));
-
-                List<Task> taskBetweenDates = new ArrayList<>();
-                for (Task currentTask : taskManager.getAllTasks()) {
-                    LocalDate taskDate = currentTask.getDate();
-
-                    if (taskDate != null && !taskDate.isBefore(startDate) && !taskDate.isAfter(endDate)) {
-                        taskBetweenDates.add(currentTask);
-                    }
-                }
-
-                taskBetweenDates = filterSubtasksIfParentPresent(taskBetweenDates);
-
-                taskBetweenDates.sort(Comparator.comparing(Task::getPriority)
-                        .thenComparingInt(Task::getId));
-                return formatter.formatList(taskBetweenDates, false);
-            }
-        } else {
+        // FIX: Strict check for exactly 3 arguments (command + 2 dates)
+        if (args.length != 3) {
             throw new CommandException("Invalid arguments");
         }
-        return null;
+
+        String date1 = getArgument(args, 1);
+        String date2 = getArgument(args, 2);
+
+        // FIX: Check validity strictly and throw exception if invalid
+        if (taskManager.isValidDateFormat(date1) && taskManager.isValidDateFormat(date2)) {
+
+            LocalDate startDate = LocalDate.parse(date1);
+            LocalDate endDate = LocalDate.parse(date2);
+
+            List<Task> taskBetweenDates = new ArrayList<>();
+            for (Task currentTask : taskManager.getAllTasks()) {
+                LocalDate taskDate = currentTask.getDate();
+
+                if (taskDate != null && !taskDate.isBefore(startDate) && !taskDate.isAfter(endDate)) {
+                    taskBetweenDates.add(currentTask);
+                }
+            }
+
+            taskBetweenDates = filterSubtasksIfParentPresent(taskBetweenDates);
+
+            taskBetweenDates.sort(Comparator.comparing(Task::getPriority)
+                    .thenComparingInt(Task::getId));
+            return formatter.formatList(taskBetweenDates, false);
+        } else {
+            throw new CommandException("Invalid date format");
+        }
     }
 }

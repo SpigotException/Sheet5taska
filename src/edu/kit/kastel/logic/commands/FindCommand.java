@@ -1,3 +1,4 @@
+
 package edu.kit.kastel.logic.commands;
 
 import edu.kit.kastel.TaskManager;
@@ -31,16 +32,17 @@ public class FindCommand extends Command {
 
     @Override
     public String executeAdvanced(String[] args) throws CommandException {
-        List<Task> tasks = new ArrayList<>();
-        if (hasValidArgumentLength(args, 1)) {
-            String partOfName = getArgument(args, 1);
-            for (Task task : taskManager.getAllTasks()) {
-                if (task.getName().contains(partOfName)) {
-                    tasks.add(task);
-                }
-            }
-        } else {
+        // FIX: Strict check for exactly 2 arguments (command + search string)
+        if (args.length != 2) {
             throw new CommandException("invalid args");
+        }
+
+        List<Task> tasks = new ArrayList<>();
+        String partOfName = getArgument(args, 1);
+        for (Task task : taskManager.getAllTasks()) {
+            if (task.getName().contains(partOfName)) {
+                tasks.add(task);
+            }
         }
 
         tasks = filterSubtasksIfParentPresent(tasks);

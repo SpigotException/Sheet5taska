@@ -1,3 +1,4 @@
+
 package edu.kit.kastel.logic.commands;
 
 import edu.kit.kastel.TaskManager;
@@ -6,6 +7,7 @@ import edu.kit.kastel.logic.tasks.Task;
 
 /**
  * The type Toggle command.
+ *
  * @author urqwq
  */
 public class ToggleCommand extends Command {
@@ -24,7 +26,8 @@ public class ToggleCommand extends Command {
 
     @Override
     public String executeAdvanced(String[] args) throws CommandException {
-        if (!hasValidArgumentLength(args, 2)) {
+        // FIX: Strict check for exactly 2 arguments
+        if (args.length != 2) {
             throw new CommandException("Invalid argument length");
         }
 

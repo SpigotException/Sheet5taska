@@ -37,7 +37,8 @@ public class AssignCommand extends Command {
 
     @Override
     public String executeAdvanced(String[] args) throws CommandException {
-        if (!hasValidArgumentLength(args, 3)) {
+        // FIX: Strict check for exactly 3 arguments
+        if (args.length != 3) {
             throw new CommandException("Invalid argument length");
         }
 

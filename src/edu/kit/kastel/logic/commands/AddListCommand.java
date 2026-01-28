@@ -31,6 +31,11 @@ public class AddListCommand extends Command {
         }
         String name = getArgument(args, 1);
 
+        // FIX: Validate list name format (only letters permitted)
+        if (!name.matches("[a-zA-Z]+")) {
+            throw new CommandException("Invalid list name. Only letters allowed.");
+        }
+
         if (taskManager.getList(name) != null) {
             throw new CommandException("List already exists");
         }
@@ -40,4 +45,5 @@ public class AddListCommand extends Command {
 
         return String.format(SUCCESS_MESSAGE, taskList.getName());
     }
+
 }

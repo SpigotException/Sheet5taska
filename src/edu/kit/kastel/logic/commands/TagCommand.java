@@ -1,5 +1,4 @@
 
-
 package edu.kit.kastel.logic.commands;
 
 import edu.kit.kastel.TaskManager;
@@ -28,7 +27,8 @@ public class TagCommand extends Command {
 
     @Override
     public String executeAdvanced(String[] args) throws CommandException {
-        if (!hasValidArgumentLength(args, 3)) {
+        // FIX: Strict check for exactly 3 arguments
+        if (args.length != 3) {
             throw new CommandException("Invalid argument length");
         }
 
@@ -58,5 +58,4 @@ public class TagCommand extends Command {
             return String.format(SUCCESS_MESSAGE, nameOfTagOrList, tag);
         }
     }
-
 }
