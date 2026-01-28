@@ -33,6 +33,7 @@ public class TodoCommand extends Command {
 
     @Override
     public String executeAdvanced(String[] args) throws CommandException {
+        checkExactArgumentLength(args, 1);
         if (!hasValidArgumentLength(args, 1)) {
             throw new CommandException("Invalid argument length");
         }

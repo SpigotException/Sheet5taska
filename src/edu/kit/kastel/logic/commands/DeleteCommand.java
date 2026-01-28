@@ -3,13 +3,11 @@ package edu.kit.kastel.logic.commands;
 import edu.kit.kastel.TaskManager;
 import edu.kit.kastel.io.CommandHandler;
 import edu.kit.kastel.logic.tasks.Task;
-
 import java.util.ArrayList;
 import java.util.List;
 
 /**
  * The type Delete command.
- *
  * @author urqwq
  */
 public class DeleteCommand extends Command {
@@ -28,9 +26,7 @@ public class DeleteCommand extends Command {
 
     @Override
     public String executeAdvanced(String[] args) throws CommandException {
-        if (!hasValidArgumentLength(args, 2)) {
-            throw new CommandException("Invalid argument length");
-        }
+        checkExactArgumentLength(args, 2);
 
         Task task = taskManager.getTaskByString(getArgument(args, 1));
         if (task == null) {

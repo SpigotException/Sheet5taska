@@ -3,7 +3,6 @@ package edu.kit.kastel.logic.commands;
 import edu.kit.kastel.TaskManager;
 import edu.kit.kastel.io.CommandHandler;
 import edu.kit.kastel.logic.tasks.Task;
-
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -14,11 +13,9 @@ import java.util.stream.Collectors;
 
 /**
  * The type Duplicates command.
- *
  * @author urqwq
  */
 public class DuplicatesCommand extends Command {
-
     private static final String COMMAND_NAME = "duplicates";
     private static final String SUCCESS_MESSAGE = "Found %d duplicates: %s";
 
@@ -34,9 +31,7 @@ public class DuplicatesCommand extends Command {
 
     @Override
     public String executeAdvanced(String[] args) throws CommandException {
-        if (!hasValidArgumentLength(args, 1)) {
-            throw new CommandException("Invalid argument length");
-        }
+        checkExactArgumentLength(args, 1);
 
         List<Task> allTasks = new ArrayList<>(taskManager.getAllTasks());
         Set<Integer> tasksWithDuplicates = new HashSet<>();
@@ -45,7 +40,6 @@ public class DuplicatesCommand extends Command {
             Task task1 = allTasks.get(i);
             for (int j = i + 1; j < allTasks.size(); j++) {
                 Task task2 = allTasks.get(j);
-
                 if (isDuplicate(task1, task2)) {
                     tasksWithDuplicates.add(task1.getId());
                     tasksWithDuplicates.add(task2.getId());
@@ -55,10 +49,7 @@ public class DuplicatesCommand extends Command {
 
         List<Integer> sortedIds = new ArrayList<>(tasksWithDuplicates);
         Collections.sort(sortedIds);
-
-        String idString = sortedIds.stream()
-                .map(String::valueOf)
-                .collect(Collectors.joining(", "));
+        String idString = sortedIds.stream().map(String::valueOf).collect(Collectors.joining(", "));
 
         return String.format(SUCCESS_MESSAGE, sortedIds.size(), idString);
     }
@@ -69,7 +60,6 @@ public class DuplicatesCommand extends Command {
         }
         LocalDate d1 = t1.getDate();
         LocalDate d2 = t2.getDate();
-
         if (d1 != null && d2 != null) {
             return d1.equals(d2);
         }

@@ -5,6 +5,7 @@ import edu.kit.kastel.logic.tasks.Priority;
 import edu.kit.kastel.logic.tasks.Task;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 
@@ -36,7 +37,7 @@ public class ConsoleTaskFormatter implements TaskFormatter {
         StringBuilder sb = new StringBuilder();
 
         sb.append("  ".repeat(depth));
-        sb.append("- ");
+        sb.append("- "); // Immer Bindestrich
         sb.append(task.isDone() ? "[x] " : "[ ] ");
         sb.append(task.getName());
 
@@ -51,7 +52,10 @@ public class ConsoleTaskFormatter implements TaskFormatter {
         }
 
         if (hasTags) {
-            sb.append(" (").append(String.join(", ", task.getTags())).append(")");
+            // Tags alphabetisch sortieren
+            List<String> sortedTags = new ArrayList<>(task.getTags());
+            Collections.sort(sortedTags);
+            sb.append(" (").append(String.join(", ", sortedTags)).append(")");
         }
 
         if (hasDate) {
@@ -59,7 +63,7 @@ public class ConsoleTaskFormatter implements TaskFormatter {
         }
 
         List<Task> sortedSubtasks = new ArrayList<>(task.getSubTasks());
-
+        // Nur nach Prio sortieren, danach Einfügereihenfolge
         sortedSubtasks.sort(Comparator.comparing(Task::getPriority));
 
         for (Task child : sortedSubtasks) {

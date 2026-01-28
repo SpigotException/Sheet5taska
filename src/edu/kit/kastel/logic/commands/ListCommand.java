@@ -32,6 +32,7 @@ public class ListCommand extends Command {
 
     @Override
     public String executeAdvanced(String[] args) throws CommandException {
+        checkExactArgumentLength(args, 2);
         if (!hasValidArgumentLength(args, 2)) {
             throw new CommandException("Invalid argument length");
         }

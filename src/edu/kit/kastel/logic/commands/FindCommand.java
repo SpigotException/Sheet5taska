@@ -31,6 +31,7 @@ public class FindCommand extends Command {
 
     @Override
     public String executeAdvanced(String[] args) throws CommandException {
+        checkExactArgumentLength(args, 2);
         List<Task> tasks = new ArrayList<>();
         if (hasValidArgumentLength(args, 1)) {
             String partOfName = getArgument(args, 1);

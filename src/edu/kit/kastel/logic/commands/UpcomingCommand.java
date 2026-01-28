@@ -12,7 +12,6 @@ import java.util.List;
 
 /**
  * The type Upcoming command.
- *
  * @author urqwq
  */
 public class UpcomingCommand extends Command {
@@ -33,29 +32,35 @@ public class UpcomingCommand extends Command {
 
     @Override
     public String executeAdvanced(String[] args) throws CommandException {
-        if (hasValidArgumentLength(args, 1)) {
-            if (taskManager.isValidDateFormat(getArgument(args, 1))) {
-                LocalDate startDate = LocalDate.parse(getArgument(args, 1));
-                LocalDate endDate = startDate.plusDays(6);
-
-                List<Task> tasksInTheNextWeek = new ArrayList<>();
-
-                for (Task currentTask : taskManager.getAllTasks()) {
-                    LocalDate taskDate = currentTask.getDate();
-                    if (taskDate != null && !taskDate.isBefore(startDate) && !taskDate.isAfter(endDate)) {
-                        tasksInTheNextWeek.add(currentTask);
-                    }
-                }
-
-                tasksInTheNextWeek = filterSubtasksIfParentPresent(tasksInTheNextWeek);
-
-                tasksInTheNextWeek.sort(Comparator.comparing(Task::getPriority)
-                        .thenComparingInt(Task::getId));
-                return formatter.formatList(tasksInTheNextWeek, false);
-            }
-        } else {
-            throw new CommandException("Invalid arguments");
+        if (args.length > 2) {
+            throw new CommandException("Invalid argument length");
         }
-        return null;
+
+        LocalDate startDate = LocalDate.now();
+        if (args.length == 2) {
+            if (taskManager.isValidDateFormat(getArgument(args, 1))) {
+                startDate = LocalDate.parse(getArgument(args, 1));
+            } else {
+                throw new CommandException("Invalid date format");
+            }
+        }
+
+        LocalDate endDate = startDate.plusDays(6);
+        List<Task> tasksInTheNextWeek = new ArrayList<>();
+
+        for (Task currentTask : taskManager.getAllTasks()) {
+            LocalDate taskDate = currentTask.getDate();
+            if (taskDate != null && !taskDate.isBefore(startDate) && !taskDate.isAfter(endDate)) {
+                tasksInTheNextWeek.add(currentTask);
+            }
+        }
+
+        tasksInTheNextWeek = filterSubtasksIfParentPresent(tasksInTheNextWeek);
+
+        tasksInTheNextWeek.sort(Comparator.comparing(Task::getDate)
+                .thenComparing(Task::getPriority)
+                .thenComparingInt(Task::getId));
+
+        return formatter.formatList(tasksInTheNextWeek, false);
     }
 }

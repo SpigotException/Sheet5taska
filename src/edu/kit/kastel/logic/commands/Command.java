@@ -2,7 +2,7 @@ package edu.kit.kastel.logic.commands;
 
 import edu.kit.kastel.TaskManager;
 import edu.kit.kastel.io.CommandHandler;
-import edu.kit.kastel.logic.tasks.Task; // Import hinzufügen!
+import edu.kit.kastel.logic.tasks.Task;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -70,6 +70,19 @@ public abstract class Command {
     }
 
     /**
+     * Prüft auf exakte Länge der Argumente. Wirft Fehler wenn ungleich.
+     *
+     * @param args           the args
+     * @param expectedLength the expected length
+     * @throws CommandException the command exception
+     */
+    protected void checkExactArgumentLength(String[] args, int expectedLength) throws CommandException {
+        if (args == null || args.length != expectedLength) {
+            throw new CommandException("Invalid argument length");
+        }
+    }
+
+    /**
      * Gets argument.
      *
      * @param args  the args
@@ -84,11 +97,10 @@ public abstract class Command {
     }
 
     /**
-     * Filters out tasks whose parents (or ancestors) are already in the list.
-     * This prevents double listing of subtasks.
+     * Filtert Unteraufgaben heraus, wenn deren Eltern (oder Großeltern) bereits in der Liste sind.
      *
-     * @param tasks the list of tasks to filter
-     * @return the filtered list
+     * @param tasks the tasks
+     * @return the list
      */
     protected List<Task> filterSubtasksIfParentPresent(List<Task> tasks) {
         List<Task> result = new ArrayList<>();

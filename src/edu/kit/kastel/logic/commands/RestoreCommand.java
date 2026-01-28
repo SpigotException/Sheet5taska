@@ -3,12 +3,10 @@ package edu.kit.kastel.logic.commands;
 import edu.kit.kastel.TaskManager;
 import edu.kit.kastel.io.CommandHandler;
 import edu.kit.kastel.logic.tasks.Task;
-
 import java.util.List;
 
 /**
  * The type Restore command.
- *
  * @author urqwq
  */
 public class RestoreCommand extends Command {
@@ -27,9 +25,7 @@ public class RestoreCommand extends Command {
 
     @Override
     public String executeAdvanced(String[] args) throws CommandException {
-        if (!hasValidArgumentLength(args, 2)) {
-            throw new CommandException("Invalid argument length");
-        }
+        checkExactArgumentLength(args, 2);
 
         int id;
         try {
@@ -45,7 +41,6 @@ public class RestoreCommand extends Command {
 
         String name = task.getName();
         int count = task.getSubtaskCount();
-
         restoreRecursively(task);
 
         return String.format(SUCCESS_MESSAGE, name, count);
@@ -56,7 +51,6 @@ public class RestoreCommand extends Command {
         for (Task sub : allSubTasks) {
             restoreRecursively(sub);
         }
-
         if (taskManager.getTaskFromBin(task.getId()) != null) {
             taskManager.restoreTask(task.getId());
         }

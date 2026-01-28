@@ -90,7 +90,6 @@ public class CommandHandler {
      */
     public void handleInput() {
         Scanner scanner = new Scanner(System.in);
-
         while (!quitting && scanner.hasNextLine()) {
             String command = scanner.nextLine();
             if (command.trim().isEmpty()) {
@@ -102,7 +101,6 @@ public class CommandHandler {
                 System.out.println("ERROR: Unknown command: " + args[0]);
                 continue;
             }
-
 
             try {
                 String result = commands.get(args[0]).executeAdvanced(args);

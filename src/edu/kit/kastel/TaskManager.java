@@ -7,8 +7,9 @@ import edu.kit.kastel.logic.tasks.TaskList;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.Collection;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 
 /**
@@ -80,6 +81,9 @@ public class TaskManager {
         if (parent != null) {
             if (allTasks.containsKey(parent.getId())) {
                 parent.removeSubtask(task);
+            } else if (recycleBin.containsKey(parent.getId())) {
+                // WICHTIG: Auch aus Parent entfernen, wenn dieser schon im Müll ist
+                recycleBin.get(parent.getId()).removeSubtask(task);
             }
         }
         recycleBin.put(id, task);
@@ -182,7 +186,7 @@ public class TaskManager {
      *
      * @return the all tasks
      */
-    public java.util.Collection<Task> getAllTasks() {
+    public Collection<Task> getAllTasks() {
         return allTasks.values();
     }
 }
