@@ -6,7 +6,6 @@ import edu.kit.kastel.logic.tasks.Task;
 
 /**
  * The type Toggle command.
- *
  * @author urqwq
  */
 public class ToggleCommand extends Command {
@@ -35,9 +34,19 @@ public class ToggleCommand extends Command {
         }
 
         boolean newStatus = !task.isDone();
+        int affectedSubtasks = toggleActiveRecursively(task, newStatus) - 1;
 
-        task.setDoneRecursively(newStatus);
+        return String.format(SUCCESS_MESSAGE, task.getName(), affectedSubtasks);
+    }
 
-        return String.format(SUCCESS_MESSAGE, task.getName(), task.getSubtaskCount());
+    private int toggleActiveRecursively(Task task, boolean status) {
+        task.setDone(status);
+        int count = 1;
+        for (Task child : task.getSubTasks()) {
+            if (taskManager.getTask(child.getId()) != null) {
+                count += toggleActiveRecursively(child, status);
+            }
+        }
+        return count;
     }
 }

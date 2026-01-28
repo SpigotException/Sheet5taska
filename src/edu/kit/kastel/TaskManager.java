@@ -92,10 +92,9 @@ public class TaskManager {
      * @return the max id of tasks
      */
     public int getMaxIdOfTasks() {
-        if (allTasks.isEmpty()) {
-            return 0;
-        }
-        return Collections.max(allTasks.keySet());
+        int maxActive = allTasks.isEmpty() ? 0 : Collections.max(allTasks.keySet());
+        int maxBin = recycleBin.isEmpty() ? 0 : Collections.max(recycleBin.keySet());
+        return Math.max(maxActive, maxBin);
     }
 
     /**

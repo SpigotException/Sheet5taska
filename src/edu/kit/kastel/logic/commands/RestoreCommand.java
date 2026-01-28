@@ -4,11 +4,11 @@ import edu.kit.kastel.TaskManager;
 import edu.kit.kastel.io.CommandHandler;
 import edu.kit.kastel.logic.tasks.Task;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
  * The type Restore command.
- *
  * @author urqwq
  */
 public class RestoreCommand extends Command {
@@ -44,19 +44,22 @@ public class RestoreCommand extends Command {
         }
 
         String name = task.getName();
-        int count = task.getSubtaskCount();
+        int count = 0;
+        for (Task sub : task.returnAllSubTasks()) {
+            if (sub != task && taskManager.getTaskFromBin(sub.getId()) != null) {
+                count++;
+            }
+        }
 
         restoreRecursively(task);
-
         return String.format(SUCCESS_MESSAGE, name, count);
     }
 
     private void restoreRecursively(Task task) {
-        List<Task> allSubTasks = task.getSubTasks();
+        List<Task> allSubTasks = new ArrayList<>(task.getSubTasks());
         for (Task sub : allSubTasks) {
             restoreRecursively(sub);
         }
-
         if (taskManager.getTaskFromBin(task.getId()) != null) {
             taskManager.restoreTask(task.getId());
         }

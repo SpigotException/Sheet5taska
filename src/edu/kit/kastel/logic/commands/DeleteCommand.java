@@ -38,11 +38,13 @@ public class DeleteCommand extends Command {
         }
 
         String name = task.getName();
-        int count = task.getSubtaskCount();
-
         List<Task> tasksToDelete = new ArrayList<>(task.returnAllSubTasks());
-        if (!tasksToDelete.contains(task)) {
-            tasksToDelete.add(task);
+
+        int count = 0;
+        for (Task currentTask : tasksToDelete) {
+            if (currentTask != task && taskManager.getTask(currentTask.getId()) != null) {
+                count++;
+            }
         }
 
         for (Task currentTask : tasksToDelete) {
