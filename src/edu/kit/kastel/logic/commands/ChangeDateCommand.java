@@ -14,7 +14,7 @@ import java.time.LocalDate;
 public class ChangeDateCommand extends Command {
     private static final String COMMAND_NAME = "change-date";
     private static final String SUCCESS_MESSAGE = "changed %s to %s";
-    private static final String ERROR_MESSAGE = "invalid date format";
+    private static final String ERROR_MESSAGE = "Invalid date format";
 
     /**
      * Instantiates a new Change date command.

@@ -13,9 +13,10 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
- * The type Duplicates command.
+ * he type Duplicates command.
  *
  * @author urqwq
+ *
  */
 public class DuplicatesCommand extends Command {
 
@@ -32,12 +33,6 @@ public class DuplicatesCommand extends Command {
         super(commandHandler, taskManager, COMMAND_NAME);
     }
 
-    /**
-     * execute teh command.
-     * @param args the args.
-     * @return the export string.
-     * @throws CommandException message.
-     */
     @Override
     public String executeAdvanced(String[] args) throws CommandException {
         if (!hasValidArgumentLength(args, 1)) {
@@ -64,17 +59,11 @@ public class DuplicatesCommand extends Command {
 
         String idString = sortedIds.stream()
                 .map(String::valueOf)
-                .collect(Collectors.joining(", "));
+                .collect(Collectors.joining(","));
 
         return String.format(SUCCESS_MESSAGE, sortedIds.size(), idString);
     }
 
-    /**
-     * hallo.
-     * @param t1 ew.
-     * @param t2 wewewew.
-     * @return ererere.
-     */
     private boolean isDuplicate(Task t1, Task t2) {
         if (!t1.getName().equals(t2.getName())) {
             return false;

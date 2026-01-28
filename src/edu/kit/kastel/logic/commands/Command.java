@@ -1,20 +1,15 @@
 package edu.kit.kastel.logic.commands;
 
-
 import edu.kit.kastel.TaskManager;
 import edu.kit.kastel.io.CommandHandler;
+import edu.kit.kastel.logic.tasks.Task; // Import hinzufügen!
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 /**
- * V4:
- * This will act as a base for all commands. It provides an easy way to add more commands to the program,
- * while also providing/enforcing all needed information that a command could have.
- * <p>
- * ### DISCLAIMER: ###
- * As stated in the Main class, this is not the only way of solving this problem. There are many solutions
- * on how to provide information of commands and how to simply add more.
- * The example solutions provided for the exercises may implement such a solution.
+ * The type Command.
  *
  * @author Programmieren-Team
  */
@@ -32,18 +27,12 @@ public abstract class Command {
      */
     protected final TaskManager taskManager;
 
-
     /**
      * Instantiates a new Command.
      *
      * @param commandHandler the command handler
      * @param taskManager    the task manager
      * @param commandName    the command name
-     */
-    /* This constructor has two major advantages.
-     * First, passing the command handler to the command, allows the quit command to access
-     * the command handler directly.
-     * Second, each command can access the game without it being passed every time.
      */
     public Command(CommandHandler commandHandler, TaskManager taskManager, String commandName) {
         this.commandHandler = Objects.requireNonNull(commandHandler);
@@ -59,12 +48,6 @@ public abstract class Command {
     public String getCommandName() {
         return commandName;
     }
-
-    // This method requires passing the game. The command therefore does not need to hold the reference.
-    // Though the command handler needs to hold the reference to that object.
-    // executeAdvanced is typically better to use.
-    //public abstract void execute(TaskManager taskManager, String[] args);
-
 
     /**
      * Execute advanced string.
@@ -98,5 +81,31 @@ public abstract class Command {
             return args[index];
         }
         return null;
+    }
+
+    /**
+     * Filters out tasks whose parents (or ancestors) are already in the list.
+     * This prevents double listing of subtasks.
+     *
+     * @param tasks the list of tasks to filter
+     * @return the filtered list
+     */
+    protected List<Task> filterSubtasksIfParentPresent(List<Task> tasks) {
+        List<Task> result = new ArrayList<>();
+        for (Task task : tasks) {
+            boolean ancestorInList = false;
+            Task parent = task.getParent();
+            while (parent != null) {
+                if (tasks.contains(parent)) {
+                    ancestorInList = true;
+                    break;
+                }
+                parent = parent.getParent();
+            }
+            if (!ancestorInList) {
+                result.add(task);
+            }
+        }
+        return result;
     }
 }

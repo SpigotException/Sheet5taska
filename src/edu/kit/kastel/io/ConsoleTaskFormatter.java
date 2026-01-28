@@ -9,6 +9,7 @@ import java.util.List;
 
 /**
  * The type Console task formatter.
+ *
  * @author urqwq
  */
 public class ConsoleTaskFormatter implements TaskFormatter {

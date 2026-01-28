@@ -24,11 +24,11 @@ public class UpcomingCommand extends Command {
      *
      * @param commandHandler the command handler
      * @param taskManager    the task manager
-     * @param formater       the formater
+     * @param formatter      the formatter
      */
-    public UpcomingCommand(CommandHandler commandHandler, TaskManager taskManager, TaskFormatter formater) {
+    public UpcomingCommand(CommandHandler commandHandler, TaskManager taskManager, TaskFormatter formatter) {
         super(commandHandler, taskManager, COMMAND_NAME);
-        this.formatter = formater;
+        this.formatter = formatter;
     }
 
     @Override
@@ -42,11 +42,12 @@ public class UpcomingCommand extends Command {
 
                 for (Task currentTask : taskManager.getAllTasks()) {
                     LocalDate taskDate = currentTask.getDate();
-
                     if (taskDate != null && !taskDate.isBefore(startDate) && !taskDate.isAfter(endDate)) {
                         tasksInTheNextWeek.add(currentTask);
                     }
                 }
+
+                tasksInTheNextWeek = filterSubtasksIfParentPresent(tasksInTheNextWeek);
 
                 tasksInTheNextWeek.sort(Comparator.comparing(Task::getPriority)
                         .thenComparingInt(Task::getId));

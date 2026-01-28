@@ -34,15 +34,19 @@ public class FindCommand extends Command {
         List<Task> tasks = new ArrayList<>();
         if (hasValidArgumentLength(args, 1)) {
             String partOfName = getArgument(args, 1);
-
             for (Task task : taskManager.getAllTasks()) {
                 if (task.getName().contains(partOfName)) {
                     tasks.add(task);
                 }
             }
         } else {
-            throw new CommandException("inavlid args");
+            throw new CommandException("invalid args");
         }
+
+        tasks = filterSubtasksIfParentPresent(tasks);
+
+        tasks.sort(java.util.Comparator.comparing(Task::getPriority).thenComparingInt(Task::getId));
+
         return formatter.formatList(tasks, false);
     }
 }
