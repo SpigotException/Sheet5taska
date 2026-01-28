@@ -67,7 +67,6 @@ public class TaskManager {
         }
 
         // FIX: Update insertion order for lists.
-        // Spec implies restored tasks are "re-inserted", so they should move to the end.
         for (TaskList list : allLists.values()) {
             List<Task> tasksInList = list.getTasks();
             if (tasksInList.contains(task)) {
@@ -156,8 +155,7 @@ public class TaskManager {
 
     /**
      * Gets all lists.
-     *
-     * @return the collection of all task lists
+     * * @return the collection of all task lists
      */
     public Collection<TaskList> getTaskLists() {
         return allLists.values();

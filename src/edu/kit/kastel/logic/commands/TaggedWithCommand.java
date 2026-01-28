@@ -48,11 +48,11 @@ public class TaggedWithCommand extends Command {
 
         Set<Task> foundTasks = new HashSet<>();
 
-        // 1. Suche in getaggten Liste
+        // 1. Suche in getaggten Listen
         for (TaskList list : taskManager.getTaskLists()) {
             if (list.getTags().contains(tag)) {
                 for (Task task : list.getTasks()) {
-                    // Sicherstellen, dass die Aufgabe noch aktiv ist (nicht gelöscht)
+                    // WICHTIG: Nur hinzufügen, wenn die Aufgabe auch existiert (nicht gelöscht ist)
                     if (taskManager.getTask(task.getId()) != null) {
                         foundTasks.add(task);
                     }
