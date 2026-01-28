@@ -155,7 +155,7 @@ public class TaskManager {
 
     /**
      * Gets all lists.
-     * * @return the collection of all task lists
+     *  @return the collection of all task lists
      */
     public Collection<TaskList> getTaskLists() {
         return allLists.values();
