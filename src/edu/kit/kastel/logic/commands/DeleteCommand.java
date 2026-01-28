@@ -16,6 +16,12 @@ public class DeleteCommand extends Command {
     private static final String COMMAND_NAME = "delete";
     private static final String SUCCESS_MESSAGE = "deleted %s and %d subtasks";
 
+    /**
+     * Instantiates a new Delete command.
+     *
+     * @param commandHandler the command handler
+     * @param taskManager    the task manager
+     */
     public DeleteCommand(CommandHandler commandHandler, TaskManager taskManager) {
         super(commandHandler, taskManager, COMMAND_NAME);
     }
