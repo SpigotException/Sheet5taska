@@ -1,4 +1,3 @@
-
 package edu.kit.kastel.logic.commands;
 
 import edu.kit.kastel.TaskManager;
@@ -43,7 +42,7 @@ public class AssignCommand extends Command {
         String childIdStr = getArgument(args, 1);
         String targetStr = getArgument(args, 2);
 
-        // FIX: Handle invalid number format for the first ID safely
+        // FIX: Safely parse child ID
         int childId;
         try {
             childId = Integer.parseInt(childIdStr);

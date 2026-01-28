@@ -1,4 +1,3 @@
-
 package edu.kit.kastel.logic.commands;
 
 import edu.kit.kastel.TaskManager;
@@ -31,6 +30,7 @@ public class AddListCommand extends Command {
         }
         String name = getArgument(args, 1);
 
+        // FIX: Strict regex (letters only)
         if (!name.matches("[a-zA-Z]+")) {
             throw new CommandException("Invalid list name. Only letters allowed.");
         }

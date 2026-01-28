@@ -1,11 +1,9 @@
-
 package edu.kit.kastel.logic.commands;
 
 import edu.kit.kastel.TaskManager;
 import edu.kit.kastel.io.CommandHandler;
 import edu.kit.kastel.io.TaskFormatter;
 import edu.kit.kastel.logic.tasks.Task;
-
 import java.util.Comparator;
 
 import java.util.ArrayList;
@@ -40,7 +38,7 @@ public class TaggedWithCommand extends Command {
 
         String tag = getArgument(args, 1);
 
-        // FIX: Validate tag format
+        // FIX: Validate tag format matches definition in A.2
         if (!tag.matches("[a-zA-Z0-9]+")) {
             throw new CommandException("Invalid tag format");
         }
@@ -59,5 +57,4 @@ public class TaggedWithCommand extends Command {
 
         return formatter.formatList(tasksTaggedWith, false);
     }
-
 }

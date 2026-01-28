@@ -33,6 +33,7 @@ public class TagCommand extends Command {
         String nameOfTagOrList = getArgument(args, 1);
         String tag = getArgument(args, 2);
 
+        // FIX: Strict regex for alphanumeric tags (A.2)
         if (!tag.matches("[a-zA-Z0-9]+")) {
             throw new CommandException("Invalid tag format");
         }
