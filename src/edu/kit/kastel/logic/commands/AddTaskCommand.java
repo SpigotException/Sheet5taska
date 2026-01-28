@@ -33,26 +33,21 @@ public class AddTaskCommand extends Command {
 
         Task task = new Task(taskManager.getMaxIdOfTasks() + 1, args[1]);
 
-        if (args.length > 2) {
-            String arg2 = getArgument(args, 2);
-            Priority prio = Priority.getPriorityFromString(arg2);
+        for (int i = 2; i < args.length; i++) {
+            String currentArg = getArgument(args, i);
 
-            if (prio != Priority.NO) {
+            Priority prio = Priority.getPriorityFromString(currentArg);
+            if (prio != Priority.NO && task.getPriority() == Priority.NO) {
                 task.setPriority(prio);
-
-                if (args.length > 3) {
-                    String dateStr = getArgument(args, 3);
-                    if (taskManager.isValidDateFormat(dateStr)) {
-                        task.setDate(LocalDate.parse(dateStr));
-                    } else {
-                        throw new CommandException("Invalid date format");
-                    }
-                }
-            } else {
-                if (taskManager.isValidDateFormat(arg2)) {
-                    task.setDate(LocalDate.parse(arg2));
-                }
+                continue;
             }
+
+            if (taskManager.isValidDateFormat(currentArg) && task.getDate() == null) {
+                task.setDate(LocalDate.parse(currentArg));
+                continue;
+            }
+
+            throw new CommandException("Invalid date format or argument: " + currentArg);
         }
 
         taskManager.addTask(task, task.getId());
