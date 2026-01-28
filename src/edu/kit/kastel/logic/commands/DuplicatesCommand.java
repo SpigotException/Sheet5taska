@@ -13,8 +13,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
- * he type Duplicates command.
- *
+ * The type Duplicates command.
  * @author urqwq
  */
 public class DuplicatesCommand extends Command {

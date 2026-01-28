@@ -19,7 +19,6 @@ public class BetweenCommand extends Command {
     private static final String COMMAND_NAME = "between";
     private final TaskFormatter formatter;
 
-
     /**
      * Instantiates a new Between command.
      *
@@ -45,10 +44,12 @@ public class BetweenCommand extends Command {
                 for (Task currentTask : taskManager.getAllTasks()) {
                     LocalDate taskDate = currentTask.getDate();
 
-                    if (taskDate != null && taskDate.isAfter(startDate) && taskDate.isBefore(endDate)) {
+                    if (taskDate != null && !taskDate.isBefore(startDate) && !taskDate.isAfter(endDate)) {
                         taskBetweenDates.add(currentTask);
                     }
                 }
+
+                taskBetweenDates = filterSubtasksIfParentPresent(taskBetweenDates);
 
                 taskBetweenDates.sort(Comparator.comparing(Task::getPriority)
                         .thenComparingInt(Task::getId));

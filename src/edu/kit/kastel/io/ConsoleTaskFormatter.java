@@ -72,7 +72,6 @@ public class ConsoleTaskFormatter implements TaskFormatter {
                     continue;
                 }
             }
-
             sb.append(System.lineSeparator());
             sb.append(this.format(child, depth + 1, hideCompleted));
         }
@@ -95,9 +94,6 @@ public class ConsoleTaskFormatter implements TaskFormatter {
         return result.toString();
     }
 
-    /**
-     * Prüft rekursiv, ob eine Aufgabe noch offene Unteraufgaben (oder Enkel) hat.
-     */
     private boolean hasOpenDescendant(Task task) {
         if (taskManager != null && taskManager.getTask(task.getId()) == null) {
             return false;
@@ -106,7 +102,6 @@ public class ConsoleTaskFormatter implements TaskFormatter {
             if (taskManager != null && taskManager.getTask(child.getId()) == null) {
                 continue;
             }
-
             if (!child.isDone()) {
                 return true;
             }

@@ -35,22 +35,30 @@ public class RestoreCommand extends Command {
         try {
             id = Integer.parseInt(getArgument(args, 1));
         } catch (NumberFormatException e) {
-            throw new CommandException("Invalid ID format");
+            throw new CommandException("Id is not a number");
         }
 
-        Task rootTask = taskManager.getTaskFromBin(id);
-        if (rootTask == null) {
+        Task task = taskManager.getTaskFromBin(id);
+        if (task == null) {
             throw new CommandException("Task not found in recycle bin");
         }
 
-        String name = rootTask.getName();
-        int subTaskCount = rootTask.getSubtaskCount();
-        List<Task> tasksToRestore = rootTask.returnAllSubTasks();
+        String name = task.getName();
+        int count = task.getSubtaskCount();
 
-        for (Task task : tasksToRestore) {
-            taskManager.restoreTask(task.getId());
+        restoreRecursively(task);
+
+        return String.format(SUCCESS_MESSAGE, name, count);
+    }
+
+    private void restoreRecursively(Task task) {
+        List<Task> allSubTasks = task.getSubTasks();
+        for (Task sub : allSubTasks) {
+            restoreRecursively(sub);
         }
 
-        return String.format(SUCCESS_MESSAGE, name, subTaskCount);
+        if (taskManager.getTaskFromBin(task.getId()) != null) {
+            taskManager.restoreTask(task.getId());
+        }
     }
 }

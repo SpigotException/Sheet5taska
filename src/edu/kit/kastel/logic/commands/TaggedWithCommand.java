@@ -4,6 +4,7 @@ import edu.kit.kastel.TaskManager;
 import edu.kit.kastel.io.CommandHandler;
 import edu.kit.kastel.io.TaskFormatter;
 import edu.kit.kastel.logic.tasks.Task;
+import java.util.Comparator; // Import nicht vergessen für Sortierung
 
 import java.util.ArrayList;
 import java.util.List;
@@ -33,7 +34,6 @@ public class TaggedWithCommand extends Command {
     public String executeAdvanced(String[] args) throws CommandException {
         List<Task> tasksTaggedWith = new ArrayList<>();
         if (hasValidArgumentLength(args, 1)) {
-
             String tag = getArgument(args, 1);
             for (Task task : taskManager.getAllTasks()) {
                 if (task.getTags().contains(tag)) {
@@ -43,6 +43,11 @@ public class TaggedWithCommand extends Command {
         } else {
             throw new CommandException("inalid argument");
         }
+
+        tasksTaggedWith = filterSubtasksIfParentPresent(tasksTaggedWith);
+
+        tasksTaggedWith.sort(Comparator.comparing(Task::getPriority).thenComparingInt(Task::getId));
+
         return formatter.formatList(tasksTaggedWith, false);
     }
 }

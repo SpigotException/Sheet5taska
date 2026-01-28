@@ -50,6 +50,8 @@ public class ListCommand extends Command {
             }
         }
 
+        activeTasksInList = filterSubtasksIfParentPresent(activeTasksInList);
+
         return formatter.formatList(activeTasksInList, false);
     }
 }
