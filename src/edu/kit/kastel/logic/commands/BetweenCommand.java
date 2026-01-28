@@ -33,7 +33,7 @@ public class BetweenCommand extends Command {
     }
 
     @Override
-    public String executeAdvanced(String[] args) {
+    public String executeAdvanced(String[] args) throws CommandException {
         if (hasValidArgumentLength(args, 2)) {
             if (taskManager.isValidDateFormat(getArgument(args, 1))
                     && taskManager.isValidDateFormat(getArgument(args, 2))) {

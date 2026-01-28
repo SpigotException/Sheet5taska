@@ -28,7 +28,7 @@ public class ChangeDateCommand extends Command {
     }
 
     @Override
-    public String executeAdvanced(String[] args) {
+    public String executeAdvanced(String[] args) throws CommandException {
         if (hasValidArgumentLength(args, 3)) {
             String idString = getArgument(args, 1);
             String dateString = getArgument(args, 2);

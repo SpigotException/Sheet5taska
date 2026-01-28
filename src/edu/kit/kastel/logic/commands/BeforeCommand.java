@@ -34,7 +34,7 @@ public class BeforeCommand extends Command {
     }
 
     @Override
-    public String executeAdvanced(String[] args) {
+    public String executeAdvanced(String[] args) throws CommandException {
         if (hasValidArgumentLength(args, 1)) {
             if (taskManager.isValidDateFormat(getArgument(args, 1))) {
                 LocalDate endDate = LocalDate.parse(getArgument(args, 1));

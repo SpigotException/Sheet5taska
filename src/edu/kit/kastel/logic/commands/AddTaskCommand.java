@@ -26,7 +26,7 @@ public class AddTaskCommand extends Command {
     }
 
     @Override
-    public String executeAdvanced(String[] args) {
+    public String executeAdvanced(String[] args) throws CommandException {
         if (!hasValidArgumentLength(args, 2)) {
             throw new CommandException("Invalid argument length");
         }

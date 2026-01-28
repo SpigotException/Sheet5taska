@@ -36,7 +36,7 @@ public class AssignCommand extends Command {
 
 
     @Override
-    public String executeAdvanced(String[] args) {
+    public String executeAdvanced(String[] args) throws CommandException {
         if (!hasValidArgumentLength(args, 3)) {
             throw new CommandException("Invalid argument length");
         }
@@ -60,7 +60,7 @@ public class AssignCommand extends Command {
         }
     }
 
-    private void assignTaskToList(String listeName, int childId) {
+    private void assignTaskToList(String listeName, int childId) throws CommandException {
         TaskList taskList = taskManager.getList(listeName);
         if (taskList == null) {
             throw new CommandException("List not found");
@@ -74,7 +74,7 @@ public class AssignCommand extends Command {
         taskList.addTask(childTask);
     }
 
-    private void assignTaskToTask(int childId, int parentId) {
+    private void assignTaskToTask(int childId, int parentId) throws CommandException {
         childTask = taskManager.getTask(childId);
         if (childTask == null) {
             throw new CommandException("Child task not found");
