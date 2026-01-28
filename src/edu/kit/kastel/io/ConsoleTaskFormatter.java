@@ -24,9 +24,7 @@ public class ConsoleTaskFormatter implements TaskFormatter {
 
         sb.append("  ".repeat(depth));
 
-        if (!task.isDone()) {
-            sb.append("- ");
-        }
+        sb.append("- ");
 
         sb.append(task.isDone() ? "[x] " : "[ ] ");
 
