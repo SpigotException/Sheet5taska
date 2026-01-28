@@ -1,3 +1,4 @@
+
 package edu.kit.kastel;
 
 import edu.kit.kastel.logic.commands.CommandException;
@@ -64,6 +65,17 @@ public class TaskManager {
                 task.setParent(null);
             }
         }
+
+        // FIX: Update insertion order for lists.
+        // Spec implies restored tasks are "re-inserted", so they should move to the end.
+        for (TaskList list : allLists.values()) {
+            List<Task> tasksInList = list.getTasks();
+            if (tasksInList.contains(task)) {
+                tasksInList.remove(task);
+                tasksInList.add(task);
+            }
+        }
+
         allTasks.put(task.getId(), task);
         recycleBin.remove(id);
     }

@@ -1,9 +1,11 @@
+
 package edu.kit.kastel.logic.commands;
 
 import edu.kit.kastel.TaskManager;
 import edu.kit.kastel.io.CommandHandler;
 import edu.kit.kastel.io.TaskFormatter;
 import edu.kit.kastel.logic.tasks.Task;
+
 import java.util.Comparator;
 
 import java.util.ArrayList;
@@ -36,8 +38,14 @@ public class TaggedWithCommand extends Command {
             throw new CommandException("Invalid argument length");
         }
 
-        List<Task> tasksTaggedWith = new ArrayList<>();
         String tag = getArgument(args, 1);
+
+        // FIX: Validate tag format
+        if (!tag.matches("[a-zA-Z0-9]+")) {
+            throw new CommandException("Invalid tag format");
+        }
+
+        List<Task> tasksTaggedWith = new ArrayList<>();
         for (Task task : taskManager.getAllTasks()) {
             if (task.getTags().contains(tag)) {
                 tasksTaggedWith.add(task);
@@ -51,4 +59,5 @@ public class TaggedWithCommand extends Command {
 
         return formatter.formatList(tasksTaggedWith, false);
     }
+
 }
